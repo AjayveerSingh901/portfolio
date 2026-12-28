@@ -51,11 +51,12 @@
 
 ---
 
-## Phase 3 — About, Engineering Pillars & Experience Timeline
-**Goal:** Tight, authentic developer story and career proof.
-- [ ] Build `#about` section: eyebrow + `Overview.` + underline, concise bio, 3 equal-height Engineering Pillar cards (`Full-Stack Web`, `Mobile & Offline-First`, `AI & Media Pipelines`).
-- [ ] Build `#experience` section: clean left-rail vertical timeline with **Tech Titans Company** (`Jan 2025 – Jun 2025`, Noida, On-site) and user-verified impact bullets.
-- **Verify:** Equal card heights on desktop/tablet; zero clipped text or awkward empty side whitespace; anchor scroll offset clears sticky navbar.
+## Phase 3 — About, Engineering Pillars & Experience Timeline *(Complete)*
+**Goal:** Tight, authentic developer story and career proof with animated SVG diagrams.
+- [x] Build shared `SectionHeading` (animated gradient underline) and `SpotlightCard` (cursor-tracking radial glow).
+- [x] Build `#about` section: eyebrow + `Overview.` + underline, concise bio, 3 equal-height Engineering Pillar cards (`Full-Stack Web`, `Mobile Engineering`, `AI & Media Pipelines`) with looping animated SVG diagrams (`PillarDiagram`).
+- [x] Build `#experience` section: scroll-drawn glowing vertical timeline spine, pulsing briefcase node, desktop left date rail, and **Tech Titans Company** (`Jan 2025 – Jun 2025`, Noida, On-site) verified bullets.
+- **Verify:** Passed `typecheck`, `lint`, `build`, and live browser QA at `1440×900`, `768×1024`, and `390×844` (equal heights, 2+1 balanced tablet grid, live SVG animations confirmed, 0 overflow, 0 console errors).
 - **Commit:** `feat: add overview pillars and experience timeline`
 
 ---

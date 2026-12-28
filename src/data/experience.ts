@@ -12,6 +12,21 @@ export interface ExperienceItem {
 
 export const EXPERIENCE: ExperienceItem[] = [
   {
+    id: "freelance",
+    role: "Freelance Full-Stack & Mobile Developer",
+    company: "Independent Projects & Client Work",
+    employmentType: "Freelance",
+    location: "Noida, India",
+    mode: "Remote",
+    dateRange: "Jul 2025 – Present",
+    duration: "Ongoing",
+    bullets: [
+      "Designed, built, and deployed responsive web applications and mobile products end-to-end using Next.js, React, React Native, TypeScript, and Tailwind CSS.",
+      "Implemented backend APIs, database-backed authentication, cloud storage (MongoDB Atlas, SQLite, AWS S3), and automated CI checks for reliable launches.",
+      "Managed scoping, UI/UX iteration, real-device testing, and production deployments on Vercel, Render, and GitHub Pages.",
+    ],
+  },
+  {
     id: "tech-titans",
     role: "Full Stack Developer Intern",
     company: "Tech Titans Company",

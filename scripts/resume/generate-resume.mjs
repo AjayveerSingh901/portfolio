@@ -134,7 +134,7 @@ const html = `<!doctype html>
 <body>
   <header class="header">
     <h1>Ajayveer Singh</h1>
-    <div class="subtitle">Full-Stack &amp; Mobile Developer &nbsp;•&nbsp; AI &amp; Offline-First Applications</div>
+    <div class="subtitle">Full-Stack &amp; Mobile Developer &nbsp;•&nbsp; AI &amp; Machine Learning</div>
     <div class="contact">
       <span>Noida, Uttar Pradesh, India</span>
       <span class="sep">|</span>
@@ -227,6 +227,17 @@ const html = `<!doctype html>
 
   <section>
     <h2>Experience</h2>
+    <div class="entry">
+      <div class="entry-top">
+        <span class="entry-title">Freelance Full-Stack &amp; Mobile Developer — Independent</span>
+        <span class="entry-meta">Jul 2025 – Present &nbsp;|&nbsp; Remote</span>
+      </div>
+      <div class="entry-sub">Noida, Uttar Pradesh, India · Freelance</div>
+      <ul>
+        <li>Designed, built, and deployed responsive web applications and mobile products end-to-end using Next.js, React, React Native, TypeScript, and Tailwind CSS.</li>
+        <li>Implemented backend APIs, database-backed authentication, cloud storage (MongoDB Atlas, SQLite, AWS S3), and automated CI checks for reliable launches.</li>
+      </ul>
+    </div>
     <div class="entry">
       <div class="entry-top">
         <span class="entry-title">Full Stack Developer Intern — Tech Titans Company</span>

@@ -69,7 +69,7 @@ export const ENGINEERING_PILLARS = [
     title: "Mobile Engineering",
     description:
       "Native-grade Android apps engineered for smooth UX, reliable local SQLite persistence, and exact background timers.",
-    tags: ["React Native", "Expo SDK 58", "SQLite WAL"],
+    tags: ["React Native", "Expo", "SQLite WAL"],
   },
   {
     id: "ai",

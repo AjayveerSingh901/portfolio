@@ -9,8 +9,8 @@
 
 ## Current Snapshot
 
-- **Active Phase:** Phase 2 — Navbar, Scroll-Progress Bar & Animated Hero *(Verified — ready to commit)*
-- **Next Phase:** Phase 3 — Overview Pillars (animated SVG diagrams) & Experience Timeline
+- **Active Phase:** Phase 3 — Overview Pillars (animated SVG diagrams) & Experience Timeline *(Verified — ready to commit)*
+- **Next Phase:** Phase 4 — Categorized Technologies Icon Grid (halo glow + floor shadow) & Marquee
 - **App Code Written:** Phase 1 scaffold (`src/app/`, `src/data/`, `src/lib/`, `.github/workflows/deploy.yml`, `scripts/resume/`)
 - **Git / Repo:** `https://github.com/AjayveerSingh901/portfolio` (public, `main`)
 - **Live URL:** Pending Phase 8 deployment (`https://ajayveersingh901.github.io/portfolio/`)
@@ -25,7 +25,7 @@
 | **0.5** | Visual Design Stage (**Stitch** + Kinetic Motion Spec) | Done | N/A | Done | N/A | N/A | **Complete** |
 | **1** | Project Scaffold (Next.js 16 static export for GitHub Pages), Tokens, Data & ATS Resume PDF | Done | Done | Done | Build/PDF Verified | Done | **Complete** |
 | **2** | Sticky Navbar, Scroll-Progress Bar & Zero-Overlap Animated Hero | Done | Done | Done | Passed (1440 / 768 / 390) | Done | **Complete** |
-| **3** | Overview Pillars (`#about`) & Experience Timeline (`#experience`) | Pending | — | — | — | — | Not Started |
+| **3** | Overview Pillars (`#about`, live SVG diagrams) & Experience Timeline (`#experience`) | Done | Done | Done | Passed (1440 / 768 / 390) | Done | **Complete** |
 | **4** | Categorized Technologies Grid & Marquee (`#tech`) | Pending | — | — | — | — | Not Started |
 | **5** | Filterable Projects Grid & Case-Study Modal (`#projects`) | Pending | — | — | — | — | Not Started |
 | **6** | Verifiable Achievements & Education (`#achievements`) | Pending | — | — | — | — | Not Started |
@@ -91,3 +91,4 @@
 | 2026-12-28 | 1 | Created public GitHub repo `AjayveerSingh901/portfolio` and pushed initial commit `93c628e` (31 files). |
 | 2026-12-28 | 2 | Built `Navbar` (3px spring scroll-progress bar, `layoutId` active underline, mobile/tablet drawer), `HeroCanvas` (60fps animated topographic waves + mouse-reactive constellation particles), `HeroVisual` (interactive 3D-tilt glassmorphic shipped-systems hub + pulsing bars + floating badges), `Hero`, and `SocialIcon`. Passed `typecheck`, `lint`, `build`, and live browser QA at `1440×900`, `768×1024`, and `390×844` (0 console errors, 0 horizontal overflow, zero overlap). |
 | 2026-12-28 | 2 | Added custom emoji mascot logo (`BrandMark` with `useId()`), upgraded glassmorphic command menu drawer, wrapped app in `MotionProvider` (`reducedMotion="user"`), guarded scroll-spy `nearBottom`, switched `HeroCanvas` to `documentElement` `mouseleave`, and removed `"Offline-First"` outside PulseBalance. Verified `typecheck`, `lint`, `build:pages`, `build`, and committed/pushed Phase 2. |
+| 2026-12-28 | 3 | Built reusable `SectionHeading`, `SpotlightCard`, `PillarDiagram` (3 looping animated SVG diagrams: `REQUEST · RESPONSE`, `SQLITE · TIMER LOOP`, `PROMPT · RENDER MP4`), `AboutSection`, and `ExperienceSection` (2 connected milestones: Freelance `Jul 2025 – Present` + Tech Titans `Jan 2025 – Jun 2025`, seamless continuous glowing spine). Synced 1-page ATS Resume PDF (`AI & Machine Learning` subtitle + Freelance entry). Aligned `#about` bottom tag pills to 1 single row. Passed `typecheck`, `lint`, `build`, and live QA. |
