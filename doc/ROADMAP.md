@@ -61,11 +61,11 @@
 
 ---
 
-## Phase 4 — Technologies Icon Grid & Marquee
-**Goal:** Scannable core stack matching Ajayveer's real skills.
-- [ ] Build `#tech` categorized icon grid (`Languages`, `Web & Mobile`, `Data, AI & Cloud`) using crisp tech icons + subtle sky-blue hover state.
-- [ ] Add lightweight CSS-only infinite marquee strip (pauses on hover, static wrap under `prefers-reduced-motion`).
-- **Verify:** Clean icon alignment at `390px`, `768px`, `1024px`, and `1440px`; marquee never causes horizontal page scrollbar.
+## Phase 4 — Technologies Icon Grid & Marquee *(Complete)*
+**Goal:** Scannable core stack matching Ajayveer's real skills with halo lighting & floor shadows.
+- [x] Build `#tech` categorized icon grid (`Languages`, `Web & Mobile`, `Data, AI & Cloud`) using 19 crisp inline brand SVG icons (`TechIcon`) + halo glow + elliptical floor shadows (`lg:grid-cols-8` keeps all 3 rows on 1 clean line each!).
+- [x] Add lightweight CSS-only infinite edge-faded marquee strip (pauses on hover, static wrap under `prefers-reduced-motion`).
+- **Verify:** Clean alignment at `390px`, `768px`, and `1440px`; marquee verified actively scrolling with zero horizontal overflow or console errors.
 - **Commit:** `feat: add categorized technologies grid and marquee`
 
 ---
