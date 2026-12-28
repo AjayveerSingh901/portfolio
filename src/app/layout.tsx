@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { PROFILE } from "@/data/profile";
+import { MotionProvider } from "@/components/MotionProvider";
 import "./globals.css";
 
 const inter = Inter({
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
     "React Native",
     "Next.js",
     "TypeScript",
-    "Offline-First Apps",
+    "AI & Machine Learning",
     "PulseBalance",
     "TeachScene AI",
     "Marry Mint",
@@ -79,7 +80,7 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        {children}
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

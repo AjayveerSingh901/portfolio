@@ -45,7 +45,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
 ];
 
 export const TECH_MARQUEE = [
-  "Offline-First Architecture",
+  "Full-Stack Architecture",
   "TypeScript",
   "SQLite WAL",
   "Next.js 16",

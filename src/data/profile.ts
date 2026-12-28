@@ -12,11 +12,11 @@ export const PROFILE = {
   shortLocation: "Noida, India",
   availability: "OPEN TO OPPORTUNITIES",
   headline:
-    "Full-Stack & Mobile Developer | Machine Learning | Artificial Intelligence | Building AI & Offline-First Apps",
-  shortHeadline: "Full-Stack & Mobile Developer • AI & Offline-First Apps",
+    "Full-Stack & Mobile Developer | Machine Learning | Artificial Intelligence | Building Web, Mobile & AI Apps",
+  shortHeadline: "Full-Stack & Mobile Developer • AI & Machine Learning",
   tagline: "Full-Stack • Mobile • AI",
   heroIntro:
-    "I engineer responsive web platforms, offline-first Android apps backed by SQLite WAL, and automated AI video pipelines built for reliability and speed.",
+    "I engineer responsive web platforms, Android mobile apps, and AI-powered video workflows built for reliability, clean UX, and real-world speed.",
   overviewBio:
     "I like shipping complete, end-to-end products—from database schemas and cloud storage to polished UI, real-device testing, and automated test suites. Whether building a zero-login offline Android engine or a full-stack Next.js workspace, I focus on predictable state, crisp UX, and minimal bloat.",
   email: "ajayveersingh901@gmail.com",
@@ -66,9 +66,9 @@ export const ENGINEERING_PILLARS = [
   },
   {
     id: "mobile",
-    title: "Mobile & Offline-First",
+    title: "Mobile Engineering",
     description:
-      "Native-grade Android apps engineered for zero-network reliability, local SQLite persistence, and exact background timers.",
+      "Native-grade Android apps engineered for smooth UX, reliable local SQLite persistence, and exact background timers.",
     tags: ["React Native", "Expo SDK 58", "SQLite WAL"],
   },
   {

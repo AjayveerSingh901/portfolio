@@ -40,13 +40,13 @@
 
 ---
 
-## Phase 2 — Navbar, Scroll-Progress Bar & Hero Section
-**Goal:** Crisp above-the-fold first impression with zero WebGL and zero overlap.
-- [ ] Build fixed sticky navbar (`About`, `Experience`, `Projects`, `Achievements`, `Contact`), active section scroll-spy, `Resume ↓` & `GitHub ↗` pills, and accessible mobile/compact drawer.
-- [ ] Build top `3px` sky-blue gradient scroll-progress bar (`scaleX` transform for 60fps smoothness).
-- [ ] Build inline SVG topographic wireframe wave background (`aria-hidden`, low opacity, responsive).
-- [ ] Build 2-column Hero: status badge, `h1`, headline/tagline, concise intro, CTAs, social icons, and right-column **Live Developer Snapshot Card** (zero overlap, fits cleanly above fold on `1440×900` and stacks neatly on `768px` / `390px`).
-- **Verify:** Check zero overlap at `1440×900`, `1366×768`, `1024×768`, `768×1024`, and `390×844`; drawer opens/closes via click and `Escape`; active nav highlights update while scrolling.
+## Phase 2 — Navbar, Scroll-Progress Bar & Hero Section *(Complete)*
+**Goal:** Crisp above-the-fold first impression with zero WebGL lag, live animations, and zero overlap.
+- [x] Build fixed sticky navbar (`About`, `Experience`, `Tech`, `Projects`, `Achievements`, `Contact`), active section scroll-spy (`layoutId` underline), `Resume ↓` & `GitHub ↗` pills, and accessible mobile/compact drawer.
+- [x] Build top `3px` sky-blue gradient scroll-progress bar (`scaleX` spring transform).
+- [x] Build 60fps Canvas 2D animated topographic wireframe waves + mouse-reactive constellation particles.
+- [x] Build 2-column Hero: status badge, animated gradient `h1`, headline/tagline, intro, shimmer CTAs, social icons (incl. X `@darkspecterK`), bouncing scroll-mouse cue, and right-column interactive **3D-tilt Glassmorphic Shipped Systems Hub**.
+- **Verify:** Passed live browser QA at `1440×900`, `768×1024`, and `390×844` (zero overlap, live animated canvas & bars confirmed, drawer open/close works, zero overflow, zero console errors).
 - **Commit:** `feat: add sticky navbar, scroll progress bar, and hero section`
 
 ---

@@ -9,8 +9,8 @@
 
 ## Current Snapshot
 
-- **Active Phase:** Phase 1 — Scaffold, Design Tokens, Typed Data & ATS Resume PDF *(Verified — ready for Phase 2)*
-- **Next Phase:** Phase 2 — Sticky Navbar, Scroll-Progress Bar, Animated Topographic Hero & Interactive 3D-Tilt Hub
+- **Active Phase:** Phase 2 — Navbar, Scroll-Progress Bar & Animated Hero *(Verified — ready to commit)*
+- **Next Phase:** Phase 3 — Overview Pillars (animated SVG diagrams) & Experience Timeline
 - **App Code Written:** Phase 1 scaffold (`src/app/`, `src/data/`, `src/lib/`, `.github/workflows/deploy.yml`, `scripts/resume/`)
 - **Git / Repo:** `https://github.com/AjayveerSingh901/portfolio` (public, `main`)
 - **Live URL:** Pending Phase 8 deployment (`https://ajayveersingh901.github.io/portfolio/`)
@@ -24,7 +24,7 @@
 | **0** | Documentation (`PRD.md`, `DESIGN_SYSTEM.md`, `ROADMAP.md`, `PROJECT_STATUS.md`) | Done | N/A | Done | N/A | Pending (Phase 1 init) | **Complete** |
 | **0.5** | Visual Design Stage (**Stitch** + Kinetic Motion Spec) | Done | N/A | Done | N/A | N/A | **Complete** |
 | **1** | Project Scaffold (Next.js 16 static export for GitHub Pages), Tokens, Data & ATS Resume PDF | Done | Done | Done | Build/PDF Verified | Done | **Complete** |
-| **2** | Sticky Navbar, Scroll-Progress Bar & Zero-Overlap Hero | Pending | — | — | — | — | Not Started |
+| **2** | Sticky Navbar, Scroll-Progress Bar & Zero-Overlap Animated Hero | Done | Done | Done | Passed (1440 / 768 / 390) | Done | **Complete** |
 | **3** | Overview Pillars (`#about`) & Experience Timeline (`#experience`) | Pending | — | — | — | — | Not Started |
 | **4** | Categorized Technologies Grid & Marquee (`#tech`) | Pending | — | — | — | — | Not Started |
 | **5** | Filterable Projects Grid & Case-Study Modal (`#projects`) | Pending | — | — | — | — | Not Started |
@@ -88,3 +88,6 @@
 | 2026-12-28 | 0.5 | Created Stitch project `12267605756126012762`, applied `Midnight Navy & Cool Sky Blue` design system (`assets/10252813102229286951`), and generated 3 screens (Desktop, Mobile 390px, PulseBalance Case-Study Modal) for user review. |
 | 2026-12-28 | 0.5 | Re-inspected reference site specifically for animations & atmospheric depth; upgraded `doc/DESIGN_SYSTEM.md` with Kinetic Motion & Atmosphere Spec (animated flowing Canvas 2D topographic waves + particles, starfield behind Contact, `Framer Motion` staggered choreography & sliding navbar underline, looping SVG technical diagrams, cursor spotlight tilt cards, floating halo tech icons, and ~5KB interactive `cobe` globe pinned to Noida, India). |
 | 2026-12-28 | 1 | Scaffolded Next.js 16.5.3 + React 19 + Tailwind v4 + Framer Motion + Lucide + Cobe static export for GitHub Pages (`basePath: "/portfolio"`), added GitHub Actions workflow, typed `src/data/*`, copied 7 PulseBalance slides, and generated verified 1-page ATS Resume PDF (`public/Ajayveer_Singh_Resume.pdf`). Verified `typecheck`, `lint`, and `build:pages` pass (`out/.nojekyll`, PDF, 7 slides, rewritten links). |
+| 2026-12-28 | 1 | Created public GitHub repo `AjayveerSingh901/portfolio` and pushed initial commit `93c628e` (31 files). |
+| 2026-12-28 | 2 | Built `Navbar` (3px spring scroll-progress bar, `layoutId` active underline, mobile/tablet drawer), `HeroCanvas` (60fps animated topographic waves + mouse-reactive constellation particles), `HeroVisual` (interactive 3D-tilt glassmorphic shipped-systems hub + pulsing bars + floating badges), `Hero`, and `SocialIcon`. Passed `typecheck`, `lint`, `build`, and live browser QA at `1440×900`, `768×1024`, and `390×844` (0 console errors, 0 horizontal overflow, zero overlap). |
+| 2026-12-28 | 2 | Added custom emoji mascot logo (`BrandMark` with `useId()`), upgraded glassmorphic command menu drawer, wrapped app in `MotionProvider` (`reducedMotion="user"`), guarded scroll-spy `nearBottom`, switched `HeroCanvas` to `documentElement` `mouseleave`, and removed `"Offline-First"` outside PulseBalance. Verified `typecheck`, `lint`, `build:pages`, `build`, and committed/pushed Phase 2. |

@@ -1,75 +1,49 @@
-import { PROFILE } from "@/data/profile";
-import { PROJECTS } from "@/data/projects";
-import { EXPERIENCE } from "@/data/experience";
-import { EDUCATION } from "@/data/achievements";
-import { withBasePath } from "@/lib/site";
+import { Navbar } from "@/components/Navbar";
+import { Hero } from "@/components/Hero";
+
+const PLACEHOLDER_SECTIONS = [
+  { id: "about", eyebrow: "INTRODUCTION", title: "Overview.", phase: "Phase 3" },
+  { id: "experience", eyebrow: "CAREER", title: "Experience.", phase: "Phase 3" },
+  { id: "tech", eyebrow: "CORE STACK", title: "Technologies.", phase: "Phase 4" },
+  { id: "projects", eyebrow: "SELECTED WORK", title: "Projects.", phase: "Phase 5" },
+  {
+    id: "achievements",
+    eyebrow: "PROOF & BACKGROUND",
+    title: "Achievements & Education.",
+    phase: "Phase 6",
+  },
+  { id: "contact", eyebrow: "GET IN TOUCH", title: "Contact.", phase: "Phase 7" },
+] as const;
 
 export default function HomePage() {
   return (
-    <main
-      id="main-content"
-      className="relative mx-auto flex min-h-screen max-w-4xl flex-col justify-center px-6 py-20"
-    >
-      <div className="rounded-2xl border border-white/10 bg-[#111c33] p-8 shadow-2xl">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#60a5fa]">
-          Phase 1 Scaffold · Tokens & Data Verified
-        </p>
-        <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-gradient-animated sm:text-5xl">
-          {PROFILE.name}
-        </h1>
-        <div className="gradient-bar mt-4 h-[3px] w-16 rounded-full" />
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#94a3b8]">
-          {PROFILE.shortHeadline} — {PROFILE.location}
-        </p>
+    <>
+      <Navbar />
+      <main id="main-content" className="relative">
+        <Hero />
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-3">
-          <div className="rounded-xl border border-white/10 bg-[#09101d] p-4">
-            <p className="font-mono text-xs text-[#60a5fa]">Projects Loaded</p>
-            <p className="mt-1 font-display text-2xl font-bold text-[#f8fafc]">
-              {PROJECTS.length} Public
-            </p>
-            <p className="mt-1 text-xs text-[#94a3b8]">
-              {PROJECTS.map((p) => p.title).join(" · ")}
-            </p>
-          </div>
-          <div className="rounded-xl border border-white/10 bg-[#09101d] p-4">
-            <p className="font-mono text-xs text-[#60a5fa]">Experience</p>
-            <p className="mt-1 font-display text-lg font-bold text-[#f8fafc]">
-              {EXPERIENCE[0].company}
-            </p>
-            <p className="mt-1 text-xs text-[#94a3b8]">
-              {EXPERIENCE[0].dateRange}
-            </p>
-          </div>
-          <div className="rounded-xl border border-white/10 bg-[#09101d] p-4">
-            <p className="font-mono text-xs text-[#60a5fa]">Education</p>
-            <p className="mt-1 font-display text-lg font-bold text-[#f8fafc]">
-              {EDUCATION.degree}
-            </p>
-            <p className="mt-1 text-xs text-[#94a3b8]">
-              {EDUCATION.institution} · {EDUCATION.grade}
-            </p>
-          </div>
+        {/* Temporary Phase 2 scroll-spy anchors (replaced section-by-section in Phases 3–7) */}
+        <div className="mx-auto max-w-6xl space-y-6 px-5 pb-24 sm:px-8 lg:px-10">
+          {PLACEHOLDER_SECTIONS.map((section) => (
+            <section
+              key={section.id}
+              id={section.id}
+              className="scroll-mt-24 rounded-2xl border border-dashed border-white/12 bg-[#0f172a]/45 p-8 sm:p-10"
+            >
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#60a5fa]">
+                {section.eyebrow}
+              </p>
+              <h2 className="mt-2 font-display text-2xl font-bold text-[#f8fafc] sm:text-3xl">
+                {section.title}
+              </h2>
+              <div className="gradient-bar mt-3 h-[3px] w-14 rounded-full" />
+              <p className="mt-4 text-sm text-[#94a3b8]">
+                Scheduled for <span className="font-mono text-[#93c5fd]">{section.phase}</span>.
+              </p>
+            </section>
+          ))}
         </div>
-
-        <div className="mt-8 flex flex-wrap gap-3">
-          <a
-            href={withBasePath(PROFILE.resumePath)}
-            download={PROFILE.resumeFilename}
-            className="btn-shimmer inline-flex min-h-[44px] items-center rounded-full bg-[#60a5fa] px-5 text-sm font-semibold text-[#0b1220] transition hover:bg-[#93c5fd]"
-          >
-            Download Resume PDF ↓
-          </a>
-          <a
-            href={PROFILE.socials[0].href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center rounded-full border border-white/20 px-5 text-sm font-medium text-[#e2e8f0] transition hover:border-[#60a5fa]"
-          >
-            GitHub ↗
-          </a>
-        </div>
-      </div>
-    </main>
+      </main>
+    </>
   );
 }
