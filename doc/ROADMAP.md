@@ -1,0 +1,118 @@
+# Implementation Roadmap — Ajayveer Singh Developer Portfolio
+
+> **Workflow Rule (Every Step):** `Discuss → Code → Code Review → Manual Test (1440px / 768–1024px / 390px) → Commit & Push`
+> **Project Root:** `C:\Users\ajayv\.gemini\antigravity\scratch\portfolio`
+> **Last Updated:** 2026-12-28
+
+---
+
+## Phase 0 — Documentation & Decisions *(Current Step)*
+- [x] Inspect reference portfolio (`https://amnakhan1323.github.io/Portfolio/`) and note strengths + concrete defects.
+- [x] Verify existing local assets (`pulsebalance/store-assets/slides/01-hero.png`–`07-diagrams.png`).
+- [x] Create `doc/PRD.md`, `doc/DESIGN_SYSTEM.md`, `doc/ROADMAP.md`, and `doc/PROJECT_STATUS.md`.
+- [x] **Verify Public GitHub Repos:** Confirmed `pulsebalance`, `Teach-Scene-AI`, and `marry-mint` are all public, and pulled verified technical details from their READMEs.
+- [x] **User Confirmations Integrated:** `B.Sc. Computer Science` (MJPRU), startup-scoped Tech Titans bullets, PDF-only resume download (`public/Ajayveer_Singh_Resume.pdf`), and `Source` links enabled for all 3 projects.
+- [ ] **User Green Light:** Approve docs & confirm start of Phase 1 (plus Resume PDF generation).
+
+> **Gate:** Do NOT write any application code until Phase 0 is approved.
+
+---
+
+## Phase 0.5 — Design Stage (Stitch) *(Review Ready)*
+- [x] Create Stitch project (`projects/12267605756126012762`) & design system (`assets/10252813102229286951`) matching `doc/DESIGN_SYSTEM.md`.
+- [x] Generate Desktop Portfolio, Mobile (390px), and PulseBalance Case-Study Modal screens.
+- [ ] **User Review & Approval:** Lock visual layout, spacing, and card hierarchy (or tweak in Stitch) before Phase 1 coding.
+
+---
+
+## Phase 1 — Project Scaffold & Design Tokens *(Complete)*
+**Goal:** Clean runnable static-export Next.js repo with exact palette, fonts, layout shell, and centralized typed data.
+- [x] Initialize Git repo (`AjayveerSingh901/portfolio`) + Next.js 16.5.3 (App Router), TypeScript strict mode, Tailwind CSS v4, `framer-motion`, `lucide-react`, `cobe`.
+- [x] Configure `next.config.ts` for **GitHub Pages static export**: `output: "export"`, `images: { unoptimized: true }`, `basePath: "/portfolio"` (and `.nojekyll` + GitHub Actions deploy workflow).
+- [x] Configure `Space Grotesk`, `Inter`, and `JetBrains Mono` via `next/font/google`.
+- [x] Add CSS variables & Tailwind theme tokens + kinetic keyframes from `doc/DESIGN_SYSTEM.md` (`#0B1220`, `#111C33`, `#60A5FA`, `#E2E8F0`, `#F8FAFC`).
+- [x] Create typed data layer under `src/data/` (`profile.ts`, `experience.ts`, `skills.ts`, `projects.ts`, `achievements.ts`).
+- [x] Copy & verify PulseBalance slides (`01-hero.png`–`07-diagrams.png`) into `public/images/pulsebalance/`.
+- [x] Generate clean, single-column, **1-page ATS-friendly** **`public/Ajayveer_Singh_Resume.pdf`** (verified page count = 1).
+- [x] Configure base SEO metadata, `overflow-x: clip`, reduced-motion rules, and skip-to-content link.
+- **Verify:** `npm run typecheck`, `npm run lint`, and `npm run build:pages` all pass (`out/.nojekyll`, PDF, 7 slides, rewritten `/portfolio/` links verified).
+- **Commit:** `chore: scaffold portfolio project and design system tokens`
+
+---
+
+## Phase 2 — Navbar, Scroll-Progress Bar & Hero Section
+**Goal:** Crisp above-the-fold first impression with zero WebGL and zero overlap.
+- [ ] Build fixed sticky navbar (`About`, `Experience`, `Projects`, `Achievements`, `Contact`), active section scroll-spy, `Resume ↓` & `GitHub ↗` pills, and accessible mobile/compact drawer.
+- [ ] Build top `3px` sky-blue gradient scroll-progress bar (`scaleX` transform for 60fps smoothness).
+- [ ] Build inline SVG topographic wireframe wave background (`aria-hidden`, low opacity, responsive).
+- [ ] Build 2-column Hero: status badge, `h1`, headline/tagline, concise intro, CTAs, social icons, and right-column **Live Developer Snapshot Card** (zero overlap, fits cleanly above fold on `1440×900` and stacks neatly on `768px` / `390px`).
+- **Verify:** Check zero overlap at `1440×900`, `1366×768`, `1024×768`, `768×1024`, and `390×844`; drawer opens/closes via click and `Escape`; active nav highlights update while scrolling.
+- **Commit:** `feat: add sticky navbar, scroll progress bar, and hero section`
+
+---
+
+## Phase 3 — About, Engineering Pillars & Experience Timeline
+**Goal:** Tight, authentic developer story and career proof.
+- [ ] Build `#about` section: eyebrow + `Overview.` + underline, concise bio, 3 equal-height Engineering Pillar cards (`Full-Stack Web`, `Mobile & Offline-First`, `AI & Media Pipelines`).
+- [ ] Build `#experience` section: clean left-rail vertical timeline with **Tech Titans Company** (`Jan 2025 – Jun 2025`, Noida, On-site) and user-verified impact bullets.
+- **Verify:** Equal card heights on desktop/tablet; zero clipped text or awkward empty side whitespace; anchor scroll offset clears sticky navbar.
+- **Commit:** `feat: add overview pillars and experience timeline`
+
+---
+
+## Phase 4 — Technologies Icon Grid & Marquee
+**Goal:** Scannable core stack matching Ajayveer's real skills.
+- [ ] Build `#tech` categorized icon grid (`Languages`, `Web & Mobile`, `Data, AI & Cloud`) using crisp tech icons + subtle sky-blue hover state.
+- [ ] Add lightweight CSS-only infinite marquee strip (pauses on hover, static wrap under `prefers-reduced-motion`).
+- **Verify:** Clean icon alignment at `390px`, `768px`, `1024px`, and `1440px`; marquee never causes horizontal page scrollbar.
+- **Commit:** `feat: add categorized technologies grid and marquee`
+
+---
+
+## Phase 5 — Projects Grid, Filter Tabs & Case-Study Modal
+**Goal:** Flagship section showcasing all 3 real shipped apps with real PulseBalance slides.
+- [ ] Build `#projects` header + filter tabs (`All`, `Mobile`, `AI`, `Full-Stack`).
+- [ ] Build reusable `ProjectCard` with `aspect-[16/10]` media header, category pill, date, summary, stack pills, and pinned `mt-auto` actions (`Live Demo ↗`, `Source`, `Case Study` — enabled on all 3 verified public repos).
+- [ ] Frame **PulseBalance** using real slide `01-hero.png` (no awkward cropping); build clean bespoke architectural SVG/UI previews for **TeachScene AI** and **Marry Mint** (ready to swap when screenshots arrive).
+- [ ] Build accessible `CaseStudyModal`: interactive multi-slide gallery for **PulseBalance (`01-hero.png`–`07-diagrams.png`)**, technical highlights, stack tags, live/repo/APK links, keyboard `Escape` + focus trap + scroll lock.
+- **Verify:** Test every filter tab, balanced **2-col tablet grid** and **3-col desktop grid**, modal navigation across all 7 PulseBalance slides on mobile/tablet/desktop, and zero broken links or image layout shifts.
+- **Commit:** `feat: add filterable projects grid and case-study modal`
+
+---
+
+## Phase 6 — Achievements & Education Section
+**Goal:** Verifiable engineering proof and academic background without repetitive stat inflation.
+- [ ] Build `#achievements` 2-column layout:
+  - Shipped proof cards (PulseBalance `v1.0.0` / 168 diagrams / 43/43 tests, TeachScene AI, Marry Mint — plus any extra user-supplied verified badges).
+  - Education card (**MJPRU, Bareilly**, confirmed exact degree, `Jul 2021 – Jul 2024`, Grade A).
+- **Verify:** Zero duplicated Hero/About filler numbers; balanced layout across 1440 / 768–1024 / 390.
+- **Commit:** `feat: add verifiable achievements and education section`
+
+---
+
+## Phase 7 — Contact Section & Footer
+**Goal:** Frictionless outreach and compact, cohesive footer.
+- [ ] Build `#contact` 2-column split: direct info card (`ajayveersingh901@gmail.com` with one-click Copy Email + `aria-live` state, Noida location, social links) + accessible contact form (validation, loading, success, error states wired to confirmed provider).
+- [ ] Build compact 2-row footer with brand, anchor links, socials, copyright (`© 2026 Ajayveer Singh`), stack credit, and `Back to top ↑`.
+- **Verify:** Test copy-email button, empty/invalid form validation, successful submission test (or fallback `mailto:`), and footer wrapping on `390px`.
+- **Commit:** `feat: add contact section, copy email, and footer`
+
+---
+
+## Phase 8 — Polish, QA, Lighthouse Audit & Deployment
+**Goal:** Production-ready ship with verified performance, SEO, and visual quality.
+- [ ] Add custom OG image (`1200×630` matching Deep Navy + Cool Sky Blue brand), favicon, `robots.txt`, and `sitemap.xml`.
+- [ ] Run automated check: `npm run lint`, `npm run build`, TypeScript check (`tsc --noEmit`).
+- [ ] Manual QA sweep across **1440px**, **1024px**, **768px**, and **390px**: check horizontal overflow (`scrollWidth <= innerWidth`), contrast, broken images, keyboard navigation, and reduced-motion mode.
+- [ ] Run Lighthouse audit (aim **≥ 95** Performance, Accessibility, Best Practices, SEO) and fix any real bottlenecks.
+- [ ] Push to GitHub (`AjayveerSingh901/portfolio`) and deploy via **GitHub Actions → GitHub Pages** (`https://ajayveersingh901.github.io/portfolio/`).
+- [ ] Verify live GitHub Pages URL (including `/portfolio/` asset paths, PDF download, and `basePath` images), OG preview card, external links, and contact form.
+- **Commit:** `chore: finalize seo, accessibility, and production polish`
+
+---
+
+## Post-Launch Enhancements (Optional Backlog)
+- Swap bespoke preview frames for **TeachScene AI** and **Marry Mint** with real screenshots once captured.
+- Add interactive lightbox zoom inside the Case-Study Modal.
+- Add Light/Dark theme toggle (if desired later).
+- Add lightweight privacy-friendly analytics (e.g., Vercel Analytics).

@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+.next/
+out/
+dist/
+
+# Logs & OS files
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Env files
+.env
+.env*.local
+
+# TypeScript
+next-env.d.ts
+*.tsbuildinfo
+
+# Temp resume preview
+scripts/resume/*.html
