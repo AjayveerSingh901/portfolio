@@ -70,13 +70,13 @@
 
 ---
 
-## Phase 5 — Projects Grid, Filter Tabs & Case-Study Modal
+## Phase 5 — Projects Grid, Filter Tabs & Case-Study Modal *(Complete)*
 **Goal:** Flagship section showcasing all 3 real shipped apps with real PulseBalance slides.
-- [ ] Build `#projects` header + filter tabs (`All`, `Mobile`, `AI`, `Full-Stack`).
-- [ ] Build reusable `ProjectCard` with `aspect-[16/10]` media header, category pill, date, summary, stack pills, and pinned `mt-auto` actions (`Live Demo ↗`, `Source`, `Case Study` — enabled on all 3 verified public repos).
-- [ ] Frame **PulseBalance** using real slide `01-hero.png` (no awkward cropping); build clean bespoke architectural SVG/UI previews for **TeachScene AI** and **Marry Mint** (ready to swap when screenshots arrive).
-- [ ] Build accessible `CaseStudyModal`: interactive multi-slide gallery for **PulseBalance (`01-hero.png`–`07-diagrams.png`)**, technical highlights, stack tags, live/repo/APK links, keyboard `Escape` + focus trap + scroll lock.
-- **Verify:** Test every filter tab, balanced **2-col tablet grid** and **3-col desktop grid**, modal navigation across all 7 PulseBalance slides on mobile/tablet/desktop, and zero broken links or image layout shifts.
+- [x] Build `#projects` header + animated `layoutId` filter tabs (`All`, `Mobile`, `AI`, `Full-Stack`).
+- [x] Build reusable `ProjectPreview` + equal-height cards with pinned `mt-auto` single-row actions (`Live Demo ↗`, `Source`, `Details`).
+- [x] Frame **PulseBalance** using real slide `01-hero.png` (zero cropping); build animated previews for **TeachScene AI** and **Marry Mint**.
+- [x] Build accessible `CaseStudyModal`: interactive 7-slide gallery for **PulseBalance (`01-hero.png`–`07-diagrams.png`)**, highlights, stack tags, live/repo/APK links, keyboard `Escape`/arrows + focus restore + scroll lock.
+- **Verify:** Passed `typecheck`, `lint`, `build`, filter tab tests, 7-slide gallery navigation, `Escape` close, and live QA at `1440×900`, `768×1024`, and `390×844` (0 console errors, 0 overflow).
 - **Commit:** `feat: add filterable projects grid and case-study modal`
 
 ---

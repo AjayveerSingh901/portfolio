@@ -3,9 +3,9 @@ import { Hero } from "@/components/Hero";
 import { AboutSection } from "@/components/AboutSection";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { TechSection } from "@/components/TechSection";
+import { ProjectsSection } from "@/components/ProjectsSection";
 
 const PLACEHOLDER_SECTIONS = [
-  { id: "projects", eyebrow: "SELECTED WORK", title: "Projects.", phase: "Phase 5" },
   {
     id: "achievements",
     eyebrow: "PROOF & BACKGROUND",
@@ -24,8 +24,9 @@ export default function HomePage() {
         <AboutSection />
         <ExperienceSection />
         <TechSection />
+        <ProjectsSection />
 
-        {/* Temporary placeholders for Phases 5–7 */}
+        {/* Temporary placeholders for Phases 6–7 */}
         <div className="mx-auto max-w-6xl space-y-6 px-5 pb-24 sm:px-8 lg:px-10">
           {PLACEHOLDER_SECTIONS.map((section) => (
             <section
