@@ -13,7 +13,6 @@ import {
   Briefcase,
   ChevronRight,
   Cpu,
-  Download,
   FolderGit2,
   Mail,
   Menu,
@@ -21,8 +20,8 @@ import {
   X,
 } from "lucide-react";
 import { PROFILE } from "@/data/profile";
-import { withBasePath } from "@/lib/site";
 import { BrandMark } from "@/components/BrandMark";
+import { ResumeButton } from "@/components/ResumeButton";
 import { SocialIcon } from "@/components/SocialIcon";
 
 const NAV_LINKS = [
@@ -109,7 +108,6 @@ export function Navbar() {
   }, [mobileOpen]);
 
   const githubUrl = PROFILE.socials[0].href;
-  const resumeUrl = withBasePath(PROFILE.resumePath);
 
   return (
     <header
@@ -173,14 +171,9 @@ export function Navbar() {
 
         {/* Desktop CTA pills */}
         <div className="hidden shrink-0 items-center gap-2.5 lg:flex">
-          <a
-            href={resumeUrl}
-            download={PROFILE.resumeFilename}
+          <ResumeButton
             className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/20 bg-[#111c33]/70 px-4 text-xs font-semibold text-[#e2e8f0] transition hover:border-[#60a5fa]/60 hover:bg-[#162442] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60a5fa]"
-          >
-            <span>Resume</span>
-            <Download className="h-3.5 w-3.5 text-[#93c5fd]" aria-hidden="true" />
-          </a>
+          />
           <a
             href={githubUrl}
             target="_blank"
@@ -302,18 +295,10 @@ export function Navbar() {
               {/* Action buttons + social quick strip */}
               <div className="flex flex-col gap-3 border-t border-white/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex flex-1 gap-2.5">
-                  <a
-                    href={resumeUrl}
-                    download={PROFILE.resumeFilename}
-                    onClick={() => setMobileOpen(false)}
+                  <ResumeButton
                     className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full border border-white/20 bg-[#111c33] px-5 text-sm font-semibold text-[#e2e8f0] transition hover:border-[#60a5fa]/60"
-                  >
-                    <span>Resume</span>
-                    <Download
-                      className="h-4 w-4 text-[#93c5fd]"
-                      aria-hidden="true"
-                    />
-                  </a>
+                    iconClassName="h-4 w-4 text-[#93c5fd]"
+                  />
                   <a
                     href={githubUrl}
                     target="_blank"

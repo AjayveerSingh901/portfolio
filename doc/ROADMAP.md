@@ -11,8 +11,8 @@
 - [x] Verify existing local assets (`pulsebalance/store-assets/slides/01-hero.png`–`07-diagrams.png`).
 - [x] Create `doc/PRD.md`, `doc/DESIGN_SYSTEM.md`, `doc/ROADMAP.md`, and `doc/PROJECT_STATUS.md`.
 - [x] **Verify Public GitHub Repos:** Confirmed `pulsebalance`, `Teach-Scene-AI`, and `marry-mint` are all public, and pulled verified technical details from their READMEs.
-- [x] **User Confirmations Integrated:** `B.Sc. Computer Science` (MJPRU), startup-scoped Tech Titans bullets, PDF-only resume download (`public/Ajayveer_Singh_Resume.pdf`), and `Source` links enabled for all 3 projects.
-- [ ] **User Green Light:** Approve docs & confirm start of Phase 1 (plus Resume PDF generation).
+- [x] **User Confirmations Integrated:** `B.Sc. Computer Science` (MJPRU), startup-scoped Tech Titans bullets, and `Source` links enabled for all 3 projects.
+- [ ] **User Green Light:** Approve docs & confirm start of Phase 1.
 
 > **Gate:** Do NOT write any application code until Phase 0 is approved.
 
@@ -33,7 +33,6 @@
 - [x] Add CSS variables & Tailwind theme tokens + kinetic keyframes from `doc/DESIGN_SYSTEM.md` (`#0B1220`, `#111C33`, `#60A5FA`, `#E2E8F0`, `#F8FAFC`).
 - [x] Create typed data layer under `src/data/` (`profile.ts`, `experience.ts`, `skills.ts`, `projects.ts`, `achievements.ts`).
 - [x] Copy & verify PulseBalance slides (`01-hero.png`–`07-diagrams.png`) into `public/images/pulsebalance/`.
-- [x] Generate clean, single-column, **1-page ATS-friendly** **`public/Ajayveer_Singh_Resume.pdf`** (verified page count = 1).
 - [x] Configure base SEO metadata, `overflow-x: clip`, reduced-motion rules, and skip-to-content link.
 - **Verify:** `npm run typecheck`, `npm run lint`, and `npm run build:pages` all pass (`out/.nojekyll`, PDF, 7 slides, rewritten `/portfolio/` links verified).
 - **Commit:** `chore: scaffold portfolio project and design system tokens`
@@ -42,7 +41,7 @@
 
 ## Phase 2 — Navbar, Scroll-Progress Bar & Hero Section *(Complete)*
 **Goal:** Crisp above-the-fold first impression with zero WebGL lag, live animations, and zero overlap.
-- [x] Build fixed sticky navbar (`About`, `Experience`, `Tech`, `Projects`, `Achievements`, `Contact`), active section scroll-spy (`layoutId` underline), `Resume ↓` & `GitHub ↗` pills, and accessible mobile/compact drawer.
+- [x] Build fixed sticky navbar (`About`, `Experience`, `Tech`, `Projects`, `Achievements`, `Contact`), active section scroll-spy (`layoutId` underline), `GitHub ↗` pill, and accessible mobile/compact drawer.
 - [x] Build top `3px` sky-blue gradient scroll-progress bar (`scaleX` spring transform).
 - [x] Build 60fps Canvas 2D animated topographic wireframe waves + mouse-reactive constellation particles.
 - [x] Build 2-column Hero: status badge, animated gradient `h1`, headline/tagline, intro, shimmer CTAs, social icons (incl. X `@darkspecterK`), bouncing scroll-mouse cue, and right-column interactive **3D-tilt Glassmorphic Shipped Systems Hub**.

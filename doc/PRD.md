@@ -11,7 +11,7 @@
 Build a fast, high-craft, recruiter- and founder-ready personal developer portfolio for **Ajayveer Singh** that showcases shipped full-stack, mobile, and AI products with verifiable engineering proof—without heavy 3D lag, overlapping layouts, or repetitive filler stats.
 
 ### Primary Goals
-1. **Immediate credibility (first 5 seconds):** Clear positioning (*Full-Stack • Mobile • AI*), location, status, primary actions (`View Projects`, `Resume`, `Contact`), and zero visual clutter.
+1. **Immediate credibility (first 5 seconds):** Clear positioning (*Full-Stack • Mobile • AI*), location, status, primary actions (`View Projects`, `Contact`), and zero visual clutter.
 2. **Proof over hype:** Feature 3 real shipped projects with live demos, real screenshots (starting with PulseBalance's 7 store slides), filter tabs, and a clean case-study detail modal.
 3. **Brand consistency:** Deep Midnight Navy + Cool Sky Blue visual identity matching Ajayveer's LinkedIn banner.
 4. **Performance & reliability:** Zero heavy WebGL/Three.js scenes; target Lighthouse **95+** across Performance, Accessibility, Best Practices, and SEO.
@@ -23,7 +23,7 @@ Build a fast, high-craft, recruiter- and founder-ready personal developer portfo
 
 | Audience | What They Need Quickly |
 | --- | --- |
-| **Tech Recruiters & Hiring Managers** | Clear headline, Resume PDF, Tech Titans internship impact, education, core stack, and contact info within 1–2 scrolls. |
+| **Tech Recruiters & Hiring Managers** | Clear headline, Tech Titans internship impact, education, core stack, and contact info within 1–2 scrolls. |
 | **Engineering Leads & CTOs** | Architecture depth (offline-first SQLite WAL, AlarmManager timers, AI video pipeline, RBAC wedding workspace), real unit-test/build proof, and GitHub links. |
 | **Freelance / Product Clients** | Live deployed apps they can open immediately (`PulseBalance`, `TeachScene AI`, `Marry Mint`) and a frictionless way to reach out. |
 
@@ -41,7 +41,6 @@ Build a fast, high-craft, recruiter- and founder-ready personal developer portfo
 | **Contact Handling** | **Web3Forms / Formspree** (zero backend secrets, works natively on GitHub Pages) + `mailto:` & copy-email button | — | **Confirmed** |
 | **UI Design Step** | **Dedicated Design Stage via Stitch** (generate & approve visual design screens before coding components) | — | **Pending Confirmation** *(confirm "stage" = Stitch)* |
 | **Hero Visual** | Lightweight CSS/SVG Developer Profile / Architecture Card over subtle topographic wireframe SVG (zero WebGL) | Portrait photo + subtle glow | Proposed — finalize in Design Stage |
-| **Resume** | Single-column, 1-page ATS-friendly PDF download only (`public/Ajayveer_Singh_Resume.pdf`) — no `/resume` web page | External Drive link | **Confirmed** |
 
 > **Hard Constraint:** No Three.js / WebGL `<canvas>` scenes, no fabricated metrics, and no placeholder Lorem Ipsum copy anywhere in production builds.
 
@@ -53,7 +52,7 @@ Reference inspected (inspiration only — zero copied code/content): `https://am
 
 | Area | Reference Site | Our Portfolio Improvement |
 | --- | --- | --- |
-| **Navbar** | Fixed bar with links, scroll-progress bar, `Resume ↓` and `GitHub ↗` pills; collapses to hamburger on tablet/mobile | Keep clean fixed bar, scroll-progress bar (`#60A5FA` → `#93C5FD` / ice-white), and CTA pills; ensure crisp active-link state and zero cramped wrapping at `768–1024px`. |
+| **Navbar** | Fixed bar with links, scroll-progress bar, `Resume ↓` and `GitHub ↗` pills; collapses to hamburger on tablet/mobile | Keep clean fixed bar, scroll-progress bar (`#60A5FA` → `#93C5FD` / ice-white), and GitHub pill; ensure crisp active-link state and zero cramped wrapping at `768–1024px`. |
 | **Hero Visual** | Heavy Three.js 3D PC desk + monitor; stats collide over bright monitor text on desktop (`1440px`), CTAs/social buttons collide on mobile (`390px`) | **Zero WebGL.** Dedicated 2-column grid on desktop: text/CTAs on left, clean framed Developer/Architecture Card on right with zero overlap; vertical stack on mobile/tablet. |
 | **Background Motif** | Subtle topographic wireframe waves + 3D starfield canvas | Lightweight inline SVG topographic wireframe wave contour lines in soft Cool Sky Blue opacity (`<= 0.08–0.14`) — crisp at any DPI, ~0ms JS runtime. |
 | **Color Palette** | Dark black-indigo + electric purple (`#915eff`) | Ajayveer's own brand: **Deep Midnight Navy (`#0B1220`–`#111C33`)**, **Cool Sky Blue (`#60A5FA`)**, soft **ice-white (`#E2E8F0` / `#F8FAFC`)**. |
@@ -73,7 +72,7 @@ Reference inspected (inspiration only — zero copied code/content): `https://am
 1. **Top Scroll-Progress Bar + Sticky Navbar**
    - Brand mark: minimalist monogram / `Ajayveer` (`Singh` or subtle blue accent dot) — zero gimmicks.
    - Anchor links: `About`, `Experience`, `Projects`, `Achievements`, `Contact` (smooth scroll + active section indicator).
-   - Right CTAs: `Resume ↓` (outlined pill) + `GitHub ↗` (solid sky-blue pill).
+   - Right CTA: `GitHub ↗` (solid sky-blue pill).
    - Mobile/compact drawer with accessible `44×44px` menu toggle and Escape-key close.
 
 2. **Hero Section (`#hero`)**
@@ -82,7 +81,7 @@ Reference inspected (inspiration only — zero copied code/content): `https://am
      - Headline (`h1`): `Hi, I'm Ajayveer Singh`
      - Role line: `Full-Stack & Mobile Developer • AI & Offline-First Apps`
      - Concise 1–2 line summary highlighting real engineering focus (web platforms, offline-first mobile apps, AI video workflows).
-     - Primary CTAs: `View Projects` (solid sky-blue), `Contact Me` (outlined), `Resume ↓` (subtle link/pill on mobile where navbar collapses).
+     - Primary CTAs: `View Projects` (solid sky-blue), `Contact Me` (outlined).
      - Social icon row: GitHub, LinkedIn, X (`@darkspecterK`), Email.
    - Right column (non-overlapping):
      - Lightweight **Developer Snapshot Card** (clean code/stack window or structured identity card showing `PulseBalance v1.0.0`, `TeachScene AI`, `Marry Mint`, stack badges, and shipped-app highlights — static CSS/SVG, zero overlap, zero lag).
@@ -112,7 +111,7 @@ Reference inspected (inspiration only — zero copied code/content): `https://am
 5. **Technologies (`#tech`)**
    - Eyebrow: `CORE STACK` → Title: `Technologies.` + thin underline.
    - Categorized icon card grid (clean grouping instead of an unstructured wall):
-     - **Languages:** TypeScript, JavaScript (ES6+), Java (DSA), SQL, C++
+     - **Languages:** TypeScript, JavaScript (ES6+), Python, Java (DSA), SQL, C, C++
      - **Web & Mobile:** React.js, Next.js, React Native (Expo), Node.js, Express.js, Tailwind CSS
      - **Data, AI & Cloud:** MongoDB, SQLite, REST APIs, Google Gemini, Docker, AWS S3, Vercel, Git
    - Subtle CSS marquee strip below (e.g., `Offline-First Architecture · TypeScript · SQLite WAL · Next.js · React Native · Google Gemini · REST APIs · EAS Build · CI/CD · Docker`) — pauses on hover, respects reduced motion.
@@ -212,7 +211,6 @@ Reference inspected (inspiration only — zero copied code/content): `https://am
 ## 8. Pending User Inputs (Before Finalizing Relevant Sections)
 
 - [x] **Exact Degree Title** — **B.Sc. Computer Science**, MJPRU, Bareilly (`Jul 2021 – Jul 2024`, Grade A).
-- [x] **Resume Format** — PDF download only (`public/Ajayveer_Singh_Resume.pdf`, 1-page ATS-friendly PDF generated locally — no `/resume` web route).
 - [x] **Tech Titans Company** — 3 honest, startup-scoped impact bullets drafted (editable anytime with specific tool/feature names).
 - [x] **Project GitHub Repos** — Verified public via GitHub (`pulsebalance`, `Teach-Scene-AI`, `marry-mint`). All 3 cards display both `Live Demo ↗` and `Source`.
 - [x] **Stack, Theme, Hosting & Contact** — Next.js (App Router, static export) + TypeScript + Tailwind CSS, **Dark-only**, **GitHub Pages** (`AjayveerSingh901/portfolio`), **Web3Forms / Formspree** + copy-email.

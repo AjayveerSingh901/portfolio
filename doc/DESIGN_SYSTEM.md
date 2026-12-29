@@ -118,7 +118,7 @@ Optional 1-line subtitle       (max-width 60ch, #94A3B8)
 | --- | --- | --- | --- | --- |
 | **Mobile** | `390px` (≤ 767px) | `100%` | `20px` (`px-5`) | Logo + `44×44` menu button |
 | **Tablet** | `768px – 1024px` | `100%` | `32px` (`px-8`) | Logo + links (at `lg`/1024px) or clean drawer (at `768px` so zero wrapping) |
-| **Desktop** | `1440px` (≥ 1025px) | `1200px` (`max-w-6xl` / `75rem`) | `40px` (`px-10`) | Full links + `Resume ↓` + `GitHub ↗` pills |
+| **Desktop** | `1440px` (≥ 1025px) | `1200px` (`max-w-6xl` / `75rem`) | `40px` (`px-10`) | Full links + `GitHub ↗` pill |
 
 ### Vertical Rhythm (Tighter Than Reference)
 - **Navbar height:** `68px` desktop, `64px` mobile (sticky, frosted `#0B1220/85` + `backdrop-blur-md` + `1px` bottom border once scrolled).

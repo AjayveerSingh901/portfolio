@@ -1,15 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowDownRight, Download } from "lucide-react";
+import { ArrowDownRight } from "lucide-react";
 import { PROFILE } from "@/data/profile";
-import { withBasePath } from "@/lib/site";
 import { HeroCanvas } from "@/components/HeroCanvas";
 import { HeroVisual } from "@/components/HeroVisual";
+import { ResumeButton } from "@/components/ResumeButton";
 import { SocialIcon } from "@/components/SocialIcon";
 
 export function Hero() {
-  const resumeUrl = withBasePath(PROFILE.resumePath);
 
   return (
     <section
@@ -102,17 +101,10 @@ export function Hero() {
                 Contact Me
               </a>
 
-              <a
-                href={resumeUrl}
-                download={PROFILE.resumeFilename}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-4 text-sm font-medium text-[#cbd5e1] transition hover:border-[#60a5fa]/40 hover:text-[#f8fafc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60a5fa] lg:border-transparent lg:bg-transparent lg:px-3"
-              >
-                <span>Resume</span>
-                <Download
-                  className="h-4 w-4 text-[#93c5fd]"
-                  aria-hidden="true"
-                />
-              </a>
+              <ResumeButton
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/20 bg-[#111c33]/70 px-6 text-sm font-semibold text-[#e2e8f0] backdrop-blur-md transition hover:border-[#60a5fa]/60 hover:bg-[#162442] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60a5fa] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b1220]"
+                iconClassName="h-4 w-4 text-[#93c5fd]"
+              />
             </motion.div>
 
             {/* Social icons row */}

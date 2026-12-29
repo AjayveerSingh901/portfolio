@@ -11,8 +11,10 @@ export const SKILL_GROUPS: SkillGroup[] = [
     items: [
       { name: "TypeScript", key: "typescript" },
       { name: "JavaScript (ES6+)", key: "javascript" },
+      { name: "Python", key: "python" },
       { name: "Java (DSA)", key: "java" },
       { name: "SQL", key: "sql" },
+      { name: "C", key: "c" },
       { name: "C++", key: "cpp" },
     ],
   },

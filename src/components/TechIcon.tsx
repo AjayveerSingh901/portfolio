@@ -8,8 +8,10 @@ interface TechIconMeta {
 export const TECH_META: Record<string, TechIconMeta> = {
   typescript: { color: "#3178C6", glow: "rgba(49, 120, 198, 0.36)" },
   javascript: { color: "#F7DF1E", glow: "rgba(247, 223, 30, 0.28)" },
+  python: { color: "#3776AB", glow: "rgba(55, 118, 171, 0.36)" },
   java: { color: "#F89820", glow: "rgba(248, 152, 32, 0.30)" },
   sql: { color: "#60A5FA", glow: "rgba(96, 165, 250, 0.34)" },
+  c: { color: "#A8B9CC", glow: "rgba(148, 163, 184, 0.34)" },
   cpp: { color: "#659AD2", glow: "rgba(101, 154, 210, 0.34)" },
   react: { color: "#61DAFB", glow: "rgba(97, 218, 251, 0.32)" },
   nextjs: { color: "#F8FAFC", glow: "rgba(226, 232, 240, 0.26)" },
@@ -66,6 +68,36 @@ export function TechIcon({ techKey }: TechIconProps) {
             fontFamily="ui-sans-serif, system-ui, sans-serif"
           >
             JS
+          </text>
+        </svg>
+      );
+    case "python":
+      return (
+        <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true">
+          <path
+            d="M11.9 3C8.7 3 8.9 4.4 8.9 4.4v1.5h3.1v.6H6.7S4.5 6.3 4.5 9.6s1.9 3.2 1.9 3.2h1.1v-1.6s-.1-1.9 1.9-1.9h3.2s1.8 0 1.8-1.7V4.7S14.7 3 11.9 3Zm-1.7 1.1a.65.65 0 1 1 0 1.3.65.65 0 0 1 0-1.3Z"
+            fill="#60A5FA"
+          />
+          <path
+            d="M12.1 21c3.2 0 3-1.4 3-1.4v-1.5H12v-.6h5.3s2.2.2 2.2-3.1-1.9-3.2-1.9-3.2h-1.1v1.6s.1 1.9-1.9 1.9h-3.2s-1.8 0-1.8 1.7v2.9S9.3 21 12.1 21Zm1.7-1.1a.65.65 0 1 1 0-1.3.65.65 0 0 1 0 1.3Z"
+            fill="#FBBF24"
+          />
+        </svg>
+      );
+    case "c":
+      return (
+        <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true">
+          <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="none" stroke={color} strokeWidth="1.7" />
+          <text
+            x="12"
+            y="15.8"
+            textAnchor="middle"
+            fill="#E2E8F0"
+            fontSize="11.5"
+            fontWeight="700"
+            fontFamily="ui-monospace, monospace"
+          >
+            C
           </text>
         </svg>
       );
