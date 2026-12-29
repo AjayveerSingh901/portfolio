@@ -21,7 +21,7 @@ export const PROFILE = {
     "I like shipping complete, end-to-end products—from database schemas and cloud storage to polished UI, real-device testing, and automated test suites. Whether building a zero-login offline Android engine or a full-stack Next.js workspace, I focus on predictable state, crisp UX, and minimal bloat.",
   email: "ajayveersingh901@gmail.com",
   resumeUrl:
-    "https://drive.google.com/uc?export=download&id=1tGIPrZA6IMqACCAU0Bwrk1S-O1xQoM32",
+    "https://drive.google.com/file/d/1tGIPrZA6IMqACCAU0Bwrk1S-O1xQoM32/view?usp=drivesdk",
   siteUrl: "https://ajayveersingh901.github.io/portfolio/",
   coordinates: {
     lat: 28.5355,

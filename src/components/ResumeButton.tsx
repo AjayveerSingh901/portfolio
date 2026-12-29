@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { Download, X } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 
 interface ResumeButtonProps {
@@ -35,7 +35,7 @@ export function ResumeButton({
         className={className}
       >
         <span>Resume</span>
-        <Download className={iconClassName} aria-hidden="true" />
+        <ArrowUpRight className={iconClassName} aria-hidden="true" />
       </a>
     );
   }
@@ -59,7 +59,7 @@ export function ResumeButton({
     <>
       <button type="button" onClick={handleClick} className={className}>
         <span>Resume</span>
-        <Download className={iconClassName} aria-hidden="true" />
+        <ArrowUpRight className={iconClassName} aria-hidden="true" />
       </button>
 
       {typeof document !== "undefined" &&
