@@ -19,5 +19,6 @@ Thumbs.db
 next-env.d.ts
 *.tsbuildinfo
 
-# Temp resume preview
+# Temp preview HTML
 scripts/resume/*.html
+scripts/og/*.html

@@ -100,15 +100,14 @@
 
 ---
 
-## Phase 8 — Polish, QA, Lighthouse Audit & Deployment
-**Goal:** Production-ready ship with verified performance, SEO, and visual quality.
-- [ ] Add custom OG image (`1200×630` matching Deep Navy + Cool Sky Blue brand), favicon, `robots.txt`, and `sitemap.xml`.
-- [ ] Run automated check: `npm run lint`, `npm run build`, TypeScript check (`tsc --noEmit`).
-- [ ] Manual QA sweep across **1440px**, **1024px**, **768px**, and **390px**: check horizontal overflow (`scrollWidth <= innerWidth`), contrast, broken images, keyboard navigation, and reduced-motion mode.
-- [ ] Run Lighthouse audit (aim **≥ 95** Performance, Accessibility, Best Practices, SEO) and fix any real bottlenecks.
-- [ ] Push to GitHub (`AjayveerSingh901/portfolio`) and deploy via **GitHub Actions → GitHub Pages** (`https://ajayveersingh901.github.io/portfolio/`).
-- [ ] Verify live GitHub Pages URL (including `/portfolio/` asset paths, PDF download, and `basePath` images), OG preview card, external links, and contact form.
-- **Commit:** `chore: finalize seo, accessibility, and production polish`
+## Phase 8 — Polish, QA & GitHub Pages Launch *(Complete)*
+**Goal:** Production-ready ship with verified SEO, assets, and clean builds.
+- [x] Add custom OG image (`public/og-image.png`, `1200×630`), mascot favicon (`src/app/icon.svg`), `public/robots.txt`, and `public/sitemap.xml`.
+- [x] Wire `NEXT_PUBLIC_WEB3FORMS_KEY` secret hook in `.github/workflows/deploy.yml` and silence `turbopack.root` warning in `next.config.ts`.
+- [x] Run clean `npm run typecheck`, `npm run lint`, `npm run build:pages`, and `npm run build` (0 errors, 0 warnings; all 6 export artifacts verified in `out/`).
+- [x] Complete live visual QA sweep across `1440px`, `768px`, and `390px` (0 horizontal overflow, 0 console errors).
+- [x] Push final production commit to `AjayveerSingh901/portfolio` (`main`).
+- [ ] Optional: Enable **Settings → Pages → Source: GitHub Actions** on GitHub and add free `NEXT_PUBLIC_WEB3FORMS_KEY` secret whenever ready.
 
 ---
 

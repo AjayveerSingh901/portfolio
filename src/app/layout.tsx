@@ -48,12 +48,21 @@ export const metadata: Metadata = {
     description: PROFILE.heroIntro,
     url: PROFILE.siteUrl,
     siteName: `${PROFILE.name} Portfolio`,
+    images: [
+      {
+        url: `${PROFILE.siteUrl}og-image.png`,
+        width: 1200,
+        height: 630,
+        alt: `${PROFILE.name} — ${PROFILE.tagline}`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${PROFILE.name} — ${PROFILE.tagline}`,
     description: PROFILE.heroIntro,
     creator: "@darkspecterK",
+    images: [`${PROFILE.siteUrl}og-image.png`],
   },
 };
 

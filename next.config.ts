@@ -8,6 +8,9 @@ const basePath = rawBasePath.endsWith("/")
 const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
+  turbopack: {
+    root: import.meta.dirname,
+  },
   images: {
     unoptimized: true,
   },

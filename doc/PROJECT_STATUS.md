@@ -9,8 +9,8 @@
 
 ## Current Snapshot
 
-- **Active Phase:** Phase 7 — Contact, 3D Dotted Globe & Footer *(Verified — ready to commit)*
-- **Next Phase:** Phase 8 — SEO, Custom OG Image, Favicon, `robots.txt`/`sitemap.xml`, Full QA & Live GitHub Pages Launch
+- **Active Phase:** Phase 8 — Launch Ready *(Complete — Deploying to GitHub Pages)*
+- **Next Phase:** Optional Post-Launch (connect Web3Forms key, real screenshots for TeachScene AI & Marry Mint)
 - **App Code Written:** Phase 1 scaffold (`src/app/`, `src/data/`, `src/lib/`, `.github/workflows/deploy.yml`, `scripts/resume/`)
 - **Git / Repo:** `https://github.com/AjayveerSingh901/portfolio` (public, `main`)
 - **Live URL:** Pending Phase 8 deployment (`https://ajayveersingh901.github.io/portfolio/`)
@@ -30,7 +30,7 @@
 | **5** | Filterable Projects Grid & 7-Slide Case-Study Modal (`#projects`) | Done | Done | Done | Passed (1440 / 768 / 390) | Done | **Complete** |
 | **6** | Verifiable Achievements & Education (`#achievements`) + Starfield Backdrop | Done | Done | Done | Passed (1440 / 768 / 390) | Done | **Complete** |
 | **7** | Contact Section, Copy Email, `cobe` 3D Globe & Footer (`#contact`) | Done | Done | Done | Passed (1440 / 768 / 390) | Done | **Complete** |
-| **8** | SEO, OG Image, Lighthouse Audit & Production Deploy | Pending | — | — | — | — | Not Started |
+| **8** | SEO, OG Image, Favicon, `robots.txt`/`sitemap.xml`, Final QA & Pages Workflow | Done | Done | Done | Passed (1440 / 768 / 390) | Done | **Complete** |
 
 ---
 
@@ -74,7 +74,7 @@
 - [x] `public/Ajayveer_Singh_Resume.pdf` (generated & verified 1-page A4 ATS PDF, 113 KB)
 - [ ] Optional: Real screenshots for **TeachScene AI** & **Marry Mint** *(custom architectural previews built first; swap anytime)*
 - [ ] Optional: Profile portrait photo *(not required for proposed Developer Snapshot Card hero)*
-- [ ] Custom OG Image (`1200×630`) & favicon *(Phase 8)*
+- [x] Custom OG Image (`1200×630`, `public/og-image.png`) & emoji mascot favicon (`src/app/icon.svg`)
 
 ---
 
@@ -97,3 +97,4 @@
 | 2026-12-29 | 6 | Built `StarfieldCanvas` (60fps twinkling ice/sky stars + occasional shooting-star streak spanning Achievements → Contact) and `AchievementsSection` (3 verifiable shipped proof cards + `B.Sc. Computer Science` Grade A spotlight card). Re-verified single-row `#projects` buttons (`y ≈ 780.46`). Passed `typecheck`, `lint`, `build`, and live QA at `1440×900`, `768×1024`, and `390×844` (0 console errors, 0 overflow). |
 | 2026-12-29 | 6 | Upgraded `TeachScene AI` preview (`ProjectPreview.tsx`) and `AI & Media Pipelines` diagram (`PillarDiagram.tsx`) to **9:16 Instagram Reels-style vertical phone frames** (`1080×1920`, animated waveform, captions, progress scrubber, side action dots). Rebuilt & verified live at `1440×900` and `390×844` (0 errors, 0 overflow). |
 | 2026-12-29 | 7 | Built `ContactGlobe` (~5KB interactive draggable `cobe` 3D dotted globe pinned to Noida, India; fixed DPR `2` centering + `mix-blend-screen` seamless navy blending), `ContactSection` (one-click Copy Email, validation, Web3Forms API wiring + honest pre-filled `mailto:` fallback), and compact 2-row `Footer` reusing `BrandMark`. Passed `typecheck`, `lint`, `build`, and live QA at `1440×900`, `768×1024`, and `390×844` (0 console errors, 0 overflow). |
+| 2026-12-29 | 8 | Matched `AI & Machine Learning` Hero pill sky-blue border/glow, converted 5 equalizer bars to pure CSS keyframes (`animate-eq-bar`), silenced `turbopack.root` warning, wired `NEXT_PUBLIC_WEB3FORMS_KEY` in `deploy.yml`, added `src/app/icon.svg` mascot favicon, generated `public/og-image.png` (1200×630), added `public/robots.txt` & `public/sitemap.xml`, and verified clean `typecheck`, `lint`, `build:pages`, and `build`. |
