@@ -90,11 +90,12 @@
 
 ---
 
-## Phase 7 — Contact Section & Footer
-**Goal:** Frictionless outreach and compact, cohesive footer.
-- [ ] Build `#contact` 2-column split: direct info card (`ajayveersingh901@gmail.com` with one-click Copy Email + `aria-live` state, Noida location, social links) + accessible contact form (validation, loading, success, error states wired to confirmed provider).
-- [ ] Build compact 2-row footer with brand, anchor links, socials, copyright (`© 2026 Ajayveer Singh`), stack credit, and `Back to top ↑`.
-- **Verify:** Test copy-email button, empty/invalid form validation, successful submission test (or fallback `mailto:`), and footer wrapping on `390px`.
+## Phase 7 — Contact Section, 3D Globe & Footer *(Complete)*
+**Goal:** Frictionless outreach, interactive Noida globe, and compact cohesive footer.
+- [x] Build `ContactGlobe` (~5KB `cobe` interactive draggable 3D dotted globe pinned to Noida, India, seamless `mix-blend-screen` navy blend, WebGL fallback).
+- [x] Build `#contact` 2-column split: direct info card (`ajayveersingh901@gmail.com`, one-click Copy Email + `aria-live`, Noida, social icons) + accessible contact form (validation, Web3Forms integration + honest pre-filled `mailto:` fallback when key is unset).
+- [x] Build compact 2-row `Footer` reusing `BrandMark`, anchor links, socials, `© 2026 Ajayveer Singh`, stack credit, and `Back to top ↑`.
+- **Verify:** Copy-email toggle, empty validation error, pre-filled `mailto:` fallback, auto-rotation + drag globe, centered unclipped sphere at `1440px` / `390px`, 0 overflow & 0 console errors.
 - **Commit:** `feat: add contact section, copy email, and footer`
 
 ---

@@ -155,17 +155,14 @@ export function HeroVisual() {
             <div className="flex items-center gap-2">
               <div className="flex items-end gap-[3px]" aria-hidden="true">
                 {[8, 13, 10, 15, 9].map((h, i) => (
-                  <motion.span
+                  <span
                     key={i}
-                    animate={{ scaleY: [0.45, 1, 0.55] }}
-                    transition={{
-                      duration: 1.5 + i * 0.18,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                      delay: i * 0.12,
+                    style={{
+                      height: `${h}px`,
+                      animationDuration: `${1.4 + i * 0.18}s`,
+                      animationDelay: `${i * 0.12}s`,
                     }}
-                    style={{ height: `${h}px`, transformOrigin: "bottom" }}
-                    className="w-[3px] rounded-full bg-gradient-to-t from-[#3b82f6] to-[#93c5fd]"
+                    className="animate-eq-bar inline-block w-[3px] shrink-0 rounded-full bg-gradient-to-t from-[#3b82f6] to-[#93c5fd]"
                   />
                 ))}
               </div>
@@ -189,9 +186,9 @@ export function HeroVisual() {
         <motion.div
           animate={{ y: [0, -5, 0] }}
           transition={{ duration: 5.4, repeat: Infinity, ease: "easeInOut" }}
-          className="pointer-events-none absolute -bottom-3.5 -left-3 hidden rounded-full border border-white/15 bg-[#0b1220]/95 px-3 py-1 font-mono text-[11px] text-[#cbd5e1] shadow-[0_12px_28px_-10px_rgba(15,23,42,0.95)] backdrop-blur-md xl:inline-flex xl:items-center xl:gap-1.5"
+          className="pointer-events-none absolute -bottom-3.5 -left-3 hidden rounded-full border border-[#60a5fa]/35 bg-[#0b1220]/95 px-3 py-1 font-mono text-[11px] text-[#93c5fd] shadow-[0_12px_28px_-10px_rgba(96,165,250,0.6)] backdrop-blur-md xl:inline-flex xl:items-center xl:gap-1.5"
         >
-          <span className="text-[#60a5fa]">●</span>
+          <span className="h-1.5 w-1.5 rounded-full bg-[#60a5fa]" />
           AI &amp; Machine Learning
         </motion.div>
       </motion.div>
