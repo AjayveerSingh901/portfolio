@@ -409,41 +409,65 @@ function AiPipelineSvg() {
         transition={{ duration: 1.4, delay: 0.7, repeat: Infinity }}
       />
 
-      {/* Timeline / 1080x1920 MP4 output */}
+      {/* Vertical 9:16 Reels / 1080x1920 MP4 output */}
       <rect
-        x="182"
-        y="16"
-        width="88"
-        height="64"
+        x="198"
+        y="8"
+        width="48"
+        height="80"
         rx="10"
         fill="#111c33"
-        stroke="rgba(96,165,250,0.45)"
+        stroke="#60a5fa"
+        strokeWidth="1.35"
       />
+      <rect x="203" y="13" width="38" height="70" rx="6" fill="#09101d" />
       <text
-        x="190"
-        y="30"
+        x="222"
+        y="22"
+        textAnchor="middle"
         fill="#93c5fd"
-        fontSize="7.5"
+        fontSize="6"
         fontFamily="monospace"
       >
-        1080×1920 MP4
+        9:16 REEL
       </text>
-      {/* Video scene blocks */}
-      <rect x="190" y="38" width="22" height="12" rx="3" fill="#3b82f6" opacity="0.65" />
-      <rect x="215" y="38" width="20" height="12" rx="3" fill="#60a5fa" opacity="0.7" />
-      <rect x="238" y="38" width="24" height="12" rx="3" fill="#93c5fd" opacity="0.55" />
-      {/* Audio narration bar */}
-      <rect x="190" y="55" width="72" height="8" rx="3" fill="rgba(96,165,250,0.2)" />
-      {/* Moving playhead */}
-      <motion.line
-        y1="34"
-        y2="68"
-        stroke="#f8fafc"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        animate={{ x1: [192, 260, 192], x2: [192, 260, 192] }}
-        transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut" }}
+      {/* Animated vertical graphic block */}
+      <motion.circle
+        cx="222"
+        cy="42"
+        r="10"
+        fill="rgba(96,165,250,0.18)"
+        stroke="#60a5fa"
+        strokeWidth="1.1"
+        animate={{ scale: [0.88, 1.08, 0.88] }}
+        transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+        style={{ transformOrigin: "222px 42px" }}
       />
+      {/* Captions bars */}
+      <rect x="208" y="61" width="28" height="3.5" rx="1.75" fill="#e2e8f0" opacity="0.85" />
+      <rect x="212" y="67" width="20" height="3" rx="1.5" fill="#60a5fa" opacity="0.7" />
+      {/* Bottom sweeping Reel progress bar */}
+      <rect x="207" y="75" width="30" height="2.4" rx="1.2" fill="rgba(255,255,255,0.18)" />
+      <motion.rect
+        x="207"
+        y="75"
+        height="2.4"
+        rx="1.2"
+        fill="#93c5fd"
+        animate={{ width: [6, 30, 6] }}
+        transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <text
+        x="257"
+        y="46"
+        fill="#94a3b8"
+        fontSize="6.5"
+        fontFamily="monospace"
+        transform="rotate(90 257 46)"
+        textAnchor="middle"
+      >
+        1080×1920
+      </text>
     </svg>
   );
 }

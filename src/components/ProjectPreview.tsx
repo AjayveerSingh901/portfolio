@@ -50,80 +50,118 @@ export function ProjectPreview({
     return (
       <div
         aria-hidden="true"
-        className={`relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/10 bg-[#070e1c] p-4 ${className}`}
+        className={`relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/10 bg-[#070e1c] p-3.5 ${className}`}
       >
         <div className="pointer-events-none absolute inset-0 opacity-30 [background-image:linear-gradient(rgba(96,165,250,0.1)_1px,transparent_1px),linear-gradient(90deg,rgba(96,165,250,0.1)_1px,transparent_1px)] [background-size:20px_20px]" />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_75%_25%,rgba(96,165,250,0.18),transparent_60%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_45%,rgba(96,165,250,0.22),transparent_60%)]" />
 
-        <div className="relative flex h-full flex-col justify-between">
-          {/* Top micro header */}
-          <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-[#93c5fd]">
-            <span className="inline-flex items-center gap-1.5">
-              <Film className="h-3 w-3 text-[#60a5fa]" />
-              1080×1920 MP4
-            </span>
-            <span className="rounded-full border border-[#60a5fa]/30 bg-[#60a5fa]/12 px-2 py-0.5 text-[9.5px]">
-              Remotion · Gemini
-            </span>
-          </div>
+        <div className="relative flex h-full items-center justify-between gap-3">
+          {/* Left: Prompt -> Script -> Voice pipeline column */}
+          <div className="flex min-w-0 flex-1 flex-col justify-between self-stretch py-0.5">
+            <div className="inline-flex items-center gap-1.5 font-mono text-[9.5px] uppercase tracking-[0.14em] text-[#93c5fd]">
+              <Film className="h-3 w-3 shrink-0 text-[#60a5fa]" />
+              <span className="truncate">9:16 Reels Studio</span>
+            </div>
 
-          {/* Storyboard scenes + moving playhead */}
-          <div className="relative rounded-lg border border-white/10 bg-[#0f192d]/90 p-3">
-            <div className="grid grid-cols-3 gap-2">
-              {["Scene 01", "Scene 02", "Scene 03"].map((scene, i) => (
+            <div className="space-y-1.5">
+              {[
+                { label: "01 Topic Prompt", sub: "Gemini script" },
+                { label: "02 Voiceover", sub: "Kokoro · Azure" },
+                { label: "03 Auto Captions", sub: "Remotion MP4" },
+              ].map((step, i) => (
                 <motion.div
-                  key={scene}
-                  animate={{ opacity: [0.65, 1, 0.65] }}
+                  key={step.label}
+                  animate={{ opacity: [0.68, 1, 0.68] }}
                   transition={{
-                    duration: 2.2,
+                    duration: 2.6,
                     delay: i * 0.45,
                     repeat: Infinity,
                     ease: "easeInOut",
                   }}
-                  className="rounded-md border border-[#60a5fa]/25 bg-[#111c33] p-2"
+                  className="flex items-center justify-between rounded-lg border border-white/10 bg-[#0f192d]/90 px-2.5 py-1.5"
                 >
-                  <div className="h-1.5 w-8 rounded-full bg-[#60a5fa]/70" />
-                  <div className="mt-1.5 h-1.5 w-full rounded-full bg-white/15" />
-                  <p className="mt-2 font-mono text-[8.5px] text-[#94a3b8]">
-                    {scene}
-                  </p>
+                  <span className="truncate font-mono text-[8.5px] font-medium text-[#e2e8f0]">
+                    {step.label}
+                  </span>
+                  <span className="ml-1 shrink-0 font-mono text-[7.5px] text-[#60a5fa]">
+                    {step.sub}
+                  </span>
                 </motion.div>
               ))}
             </div>
 
-            {/* Audio narration waveform */}
-            <div className="mt-2.5 flex h-6 items-center gap-[3px] rounded-md bg-[#09101d] px-2">
-              {[7, 13, 10, 16, 11, 18, 9, 14, 17, 10, 15, 8, 14, 16, 11, 13, 8, 15].map(
-                (h, i) => (
-                  <motion.span
-                    key={i}
-                    animate={{ scaleY: [0.4, 1, 0.5] }}
-                    transition={{
-                      duration: 1.4 + (i % 4) * 0.2,
-                      repeat: Infinity,
-                      delay: i * 0.06,
-                    }}
-                    style={{ height: `${h}px`, transformOrigin: "center" }}
-                    className="flex-1 rounded-full bg-gradient-to-t from-[#3b82f6]/70 to-[#93c5fd]"
-                  />
-                )
-              )}
+            <div className="flex items-center gap-2 font-mono text-[8.5px] text-[#94a3b8]">
+              <span className="inline-flex items-center gap-1 text-[#6ee7b7]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#34d399]" />
+                1080×1920
+              </span>
+              <span className="truncate">· S3 Ready</span>
             </div>
-
-            {/* Sweeping playhead */}
-            <motion.span
-              animate={{ left: ["8%", "90%", "8%"] }}
-              transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-              className="pointer-events-none absolute top-2 bottom-2 w-[1.5px] rounded-full bg-[#f8fafc] shadow-[0_0_8px_#60a5fa]"
-            />
           </div>
 
-          <div className="flex items-center justify-between font-mono text-[9.5px] text-[#94a3b8]">
-            <span>Kokoro AI · Azure Speech</span>
-            <span className="inline-flex items-center gap-1 text-[#6ee7b7]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#34d399]" />
-              S3 Verified
-            </span>
+          {/* Right: Crisp Instagram Reels-style 9:16 vertical phone frame */}
+          <div className="relative h-full shrink-0 aspect-[9/16] overflow-hidden rounded-[14px] border border-[#60a5fa]/45 bg-[#0b1629] p-1.5 shadow-[0_12px_30px_-10px_rgba(59,130,246,0.55)]">
+            {/* Inner vertical video canvas */}
+            <div className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[9px] bg-[linear-gradient(165deg,#132a4f_0%,#0b1528_52%,#09101d_100%)] p-1.5">
+              {/* Top tiny Reels header */}
+              <div className="flex items-center justify-between font-mono text-[6px] text-[#bae6fd]">
+                <span>REEL</span>
+                <span className="h-1 w-1 rounded-full bg-[#34d399]" />
+              </div>
+
+              {/* Center animated motion-graphic rings + waveform */}
+              <div className="relative flex flex-col items-center justify-center">
+                <motion.div
+                  animate={{ scale: [0.92, 1.08, 0.92], opacity: [0.55, 1, 0.55] }}
+                  transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-[#60a5fa]/50 bg-[#60a5fa]/15"
+                >
+                  <Sparkles className="h-3.5 w-3.5 text-[#93c5fd]" />
+                </motion.div>
+
+                <div className="mt-2 flex h-3.5 items-center gap-[2px]">
+                  {[6, 11, 8, 13, 9, 12, 7].map((h, i) => (
+                    <motion.span
+                      key={i}
+                      animate={{ scaleY: [0.4, 1, 0.45] }}
+                      transition={{
+                        duration: 1.2 + (i % 3) * 0.2,
+                        repeat: Infinity,
+                        delay: i * 0.08,
+                      }}
+                      style={{ height: `${h}px`, transformOrigin: "center" }}
+                      className="w-[2px] rounded-full bg-[#93c5fd]"
+                    />
+                  ))}
+                </div>
+              </div>
+
+              {/* Bottom Reels caption pill + sweeping progress bar */}
+              <div>
+                <div className="space-y-1 rounded bg-[#070e1c]/75 p-1 backdrop-blur-sm">
+                  <div className="h-1 w-4/5 rounded-full bg-[#f8fafc]/85" />
+                  <div className="h-1 w-3/5 rounded-full bg-[#60a5fa]/75" />
+                </div>
+                <div className="mt-1.5 h-[2px] w-full overflow-hidden rounded-full bg-white/15">
+                  <motion.div
+                    animate={{ width: ["15%", "100%", "15%"] }}
+                    transition={{
+                      duration: 4.4,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
+                    className="h-full rounded-full bg-gradient-to-r from-[#60a5fa] to-[#e2e8f0]"
+                  />
+                </div>
+              </div>
+
+              {/* Tiny right-edge Instagram-style action dots */}
+              <div className="pointer-events-none absolute right-1 bottom-9 flex flex-col gap-1.5 opacity-65">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#e2e8f0]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#93c5fd]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#60a5fa]" />
+              </div>
+            </div>
           </div>
         </div>
       </div>

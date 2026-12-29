@@ -81,12 +81,11 @@
 
 ---
 
-## Phase 6 — Achievements & Education Section
-**Goal:** Verifiable engineering proof and academic background without repetitive stat inflation.
-- [ ] Build `#achievements` 2-column layout:
-  - Shipped proof cards (PulseBalance `v1.0.0` / 168 diagrams / 43/43 tests, TeachScene AI, Marry Mint — plus any extra user-supplied verified badges).
-  - Education card (**MJPRU, Bareilly**, confirmed exact degree, `Jul 2021 – Jul 2024`, Grade A).
-- **Verify:** Zero duplicated Hero/About filler numbers; balanced layout across 1440 / 768–1024 / 390.
+## Phase 6 — Achievements & Education Section *(Complete)*
+**Goal:** Verifiable engineering proof and academic background over an animated twinkling starfield backdrop.
+- [x] Build `StarfieldCanvas` (60fps twinkling ice/sky stars + delicate occasional shooting star, shared cleanly across `#achievements` → `#contact`).
+- [x] Build `#achievements` 2-column layout: 3 clickable shipped proof cards (PulseBalance `v1.0.0`, TeachScene AI, Marry Mint) + **MJPRU, Bareilly** `B.Sc. Computer Science` (`Jul 2021 – Jul 2024`, `Grade A`) spotlight card.
+- **Verify:** Zero duplicated Hero/About filler numbers; balanced aligned columns, live shooting-star animation confirmed, 0 overflow & 0 console errors at `1440px`, `768px`, and `390px`.
 - **Commit:** `feat: add verifiable achievements and education section`
 
 ---

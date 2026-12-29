@@ -9,8 +9,8 @@
 
 ## Current Snapshot
 
-- **Active Phase:** Phase 5 — Filterable Projects Grid & 7-Slide Case-Study Modal *(Verified — ready to commit)*
-- **Next Phase:** Phase 6 — Verifiable Achievements & Education (`#achievements`) + Animated Starfield Backdrop
+- **Active Phase:** Phase 6 — Achievements & Education + Twinkling Starfield *(Verified — ready to commit)*
+- **Next Phase:** Phase 7 — Contact Section (`cobe` 3D Dotted Globe pinned to Noida, India + Copy Email + Form) & Footer
 - **App Code Written:** Phase 1 scaffold (`src/app/`, `src/data/`, `src/lib/`, `.github/workflows/deploy.yml`, `scripts/resume/`)
 - **Git / Repo:** `https://github.com/AjayveerSingh901/portfolio` (public, `main`)
 - **Live URL:** Pending Phase 8 deployment (`https://ajayveersingh901.github.io/portfolio/`)
@@ -28,7 +28,7 @@
 | **3** | Overview Pillars (`#about`, live SVG diagrams) & Experience Timeline (`#experience`) | Done | Done | Done | Passed (1440 / 768 / 390) | Done | **Complete** |
 | **4** | Categorized Technologies Icon Grid (`#tech`, halo glow + floor shadows) & Marquee | Done | Done | Done | Passed (1440 / 768 / 390) | Done | **Complete** |
 | **5** | Filterable Projects Grid & 7-Slide Case-Study Modal (`#projects`) | Done | Done | Done | Passed (1440 / 768 / 390) | Done | **Complete** |
-| **6** | Verifiable Achievements & Education (`#achievements`) | Pending | — | — | — | — | Not Started |
+| **6** | Verifiable Achievements & Education (`#achievements`) + Starfield Backdrop | Done | Done | Done | Passed (1440 / 768 / 390) | Done | **Complete** |
 | **7** | Contact Section, Copy Email & Footer (`#contact`) | Pending | — | — | — | — | Not Started |
 | **8** | SEO, OG Image, Lighthouse Audit & Production Deploy | Pending | — | — | — | — | Not Started |
 
@@ -94,3 +94,5 @@
 | 2026-12-28 | 3 | Built reusable `SectionHeading`, `SpotlightCard`, `PillarDiagram` (3 looping animated SVG diagrams: `REQUEST · RESPONSE`, `SQLITE · TIMER LOOP`, `PROMPT · RENDER MP4`), `AboutSection`, and `ExperienceSection` (2 connected milestones: Freelance `Jul 2025 – Present` + Tech Titans `Jan 2025 – Jun 2025`, seamless continuous glowing spine). Synced 1-page ATS Resume PDF (`AI & Machine Learning` subtitle + Freelance entry). Aligned `#about` bottom tag pills to 1 single row. Passed `typecheck`, `lint`, `build`, and live QA. |
 | 2026-12-28 | 4 | Built `TechIcon` (19 crisp inline SVG marks + halo glow metadata) and `TechSection` (3 single-row desktop categories `5/6/8` with halo-lit icon discs, elliptical floor shadows, and edge-faded continuous CSS marquee). Fixed orphan `Git` wrap using `lg:grid-cols-8`. Passed `typecheck`, `lint`, `build`, and live QA at `1440×900`, `768×1024`, and `390×844` (0 console errors, 0 overflow). |
 | 2026-12-28 | 5 | Built `ProjectPreview` (real PulseBalance `01-hero.png` slide + animated TeachScene AI storyboard/waveform/playhead + animated Marry Mint RBAC/RSVP/S3 gallery), `CaseStudyModal` (accessible 7-slide gallery with arrow/keyboard nav, focus restore & Escape close), and `ProjectsSection` (sliding `layoutId` filter tabs `All/Mobile/AI/Full-Stack`, single-row card actions). Passed `typecheck`, `lint`, `build`, and live QA across `1440×900`, `768×1024`, and `390×844`. |
+| 2026-12-29 | 6 | Built `StarfieldCanvas` (60fps twinkling ice/sky stars + occasional shooting-star streak spanning Achievements → Contact) and `AchievementsSection` (3 verifiable shipped proof cards + `B.Sc. Computer Science` Grade A spotlight card). Re-verified single-row `#projects` buttons (`y ≈ 780.46`). Passed `typecheck`, `lint`, `build`, and live QA at `1440×900`, `768×1024`, and `390×844` (0 console errors, 0 overflow). |
+| 2026-12-29 | 6 | Upgraded `TeachScene AI` preview (`ProjectPreview.tsx`) and `AI & Media Pipelines` diagram (`PillarDiagram.tsx`) to **9:16 Instagram Reels-style vertical phone frames** (`1080×1920`, animated waveform, captions, progress scrubber, side action dots). Rebuilt & verified live at `1440×900` and `390×844` (0 errors, 0 overflow). |
