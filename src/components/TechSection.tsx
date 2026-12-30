@@ -1,12 +1,55 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useMemo, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, Code2, X } from "lucide-react";
 import { SKILL_GROUPS, TECH_MARQUEE } from "@/data/skills";
+import { PROJECTS, type ProjectItem } from "@/data/projects";
 import { SectionHeading } from "@/components/SectionHeading";
 import { SpotlightCard } from "@/components/SpotlightCard";
 import { TECH_META, TechIcon } from "@/components/TechIcon";
 
+// Maps skill keys to real stack substrings used in src/data/projects.ts
+const SKILL_MATCH_TERMS: Record<string, string[]> = {
+  typescript: ["typescript"],
+  react: ["react 19", "react.js", "react-native"],
+  nextjs: ["next.js"],
+  expo: ["expo", "react native"],
+  nodejs: ["node.js"],
+  tailwind: ["tailwind"],
+  mongodb: ["mongodb"],
+  sqlite: ["sqlite"],
+  gemini: ["gemini"],
+  docker: ["docker"],
+  aws: ["aws s3"],
+  vercel: ["vercel"],
+  git: ["github", "git"],
+};
+
+function findMatchingProjects(skillKey: string): ProjectItem[] {
+  const terms = SKILL_MATCH_TERMS[skillKey];
+  if (!terms) return [];
+  return PROJECTS.filter((project) => {
+    const stackText = project.stack.join(" ").toLowerCase();
+    return terms.some((term) => stackText.includes(term));
+  });
+}
+
 export function TechSection() {
+  const [selectedSkill, setSelectedSkill] = useState<{
+    key: string;
+    name: string;
+  } | null>(null);
+
+  const matchedProjects = useMemo(
+    () => (selectedSkill ? findMatchingProjects(selectedSkill.key) : []),
+    [selectedSkill]
+  );
+
+  const handleToggleSkill = (key: string, name: string) => {
+    setSelectedSkill((prev) => (prev?.key === key ? null : { key, name }));
+  };
+
   return (
     <section
       id="tech"
@@ -22,7 +65,7 @@ export function TechSection() {
         <SectionHeading
           eyebrow="CORE STACK"
           title="Technologies"
-          subtitle="Production languages, frameworks, databases, and AI/cloud tools powering my web and mobile builds."
+          subtitle="Click any technology icon to see which shipped projects use it."
         />
 
         {/* Master glassmorphic container with 3 categorized rows of floating halo-lit icon discs */}
@@ -58,6 +101,9 @@ export function TechSection() {
                         const glow =
                           TECH_META[skill.key]?.glow ??
                           "rgba(96, 165, 250, 0.30)";
+                        const isSelected = selectedSkill?.key === skill.key;
+                        const isDimmed = selectedSkill && !isSelected;
+
                         return (
                           <motion.li
                             key={skill.key}
@@ -69,30 +115,61 @@ export function TechSection() {
                               duration: 0.38,
                               ease: "easeOut",
                             }}
-                            className="group flex flex-col items-center"
+                            className={`flex flex-col items-center transition-opacity duration-200 ${
+                              isDimmed ? "opacity-45 hover:opacity-90" : "opacity-100"
+                            }`}
                           >
-                            {/* Floating halo-lit icon pedestal */}
-                            <div className="relative flex flex-col items-center">
-                              <div
-                                style={{
-                                  background: `radial-gradient(circle, ${glow} 0%, transparent 70%)`,
-                                }}
-                                className="pointer-events-none absolute -inset-2 rounded-full opacity-55 blur-md transition-opacity duration-300 group-hover:opacity-100"
-                                aria-hidden="true"
-                              />
-                              <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl border border-white/12 bg-[#0b1528]/95 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-all duration-300 group-hover:-translate-y-1.5 group-hover:border-[#60a5fa]/50 group-hover:bg-[#111f3a]">
-                                <TechIcon techKey={skill.key} />
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handleToggleSkill(skill.key, skill.name)
+                              }
+                              aria-pressed={isSelected}
+                              className="group flex flex-col items-center rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60a5fa] focus-visible:ring-offset-2 focus-visible:ring-offset-[#111c33]"
+                            >
+                              {/* Floating halo-lit icon pedestal */}
+                              <div className="relative flex flex-col items-center">
+                                <div
+                                  style={{
+                                    background: `radial-gradient(circle, ${glow} 0%, transparent 70%)`,
+                                  }}
+                                  className={`pointer-events-none absolute -inset-2 rounded-full blur-md transition-opacity duration-300 ${
+                                    isSelected
+                                      ? "opacity-100"
+                                      : "opacity-55 group-hover:opacity-100"
+                                  }`}
+                                  aria-hidden="true"
+                                />
+                                <div
+                                  className={`relative flex h-14 w-14 items-center justify-center rounded-2xl border shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-all duration-300 ${
+                                    isSelected
+                                      ? "-translate-y-1.5 border-[#60a5fa] bg-[#162849] ring-2 ring-[#60a5fa]/35"
+                                      : "border-white/12 bg-[#0b1528]/95 group-hover:-translate-y-1.5 group-hover:border-[#60a5fa]/50 group-hover:bg-[#111f3a]"
+                                  }`}
+                                >
+                                  <TechIcon techKey={skill.key} />
+                                </div>
+                                {/* Grounded elliptical floor-shadow disc underneath */}
+                                <span
+                                  aria-hidden="true"
+                                  className={`mt-2 h-1.5 rounded-full blur-[2.5px] transition-all duration-300 ${
+                                    isSelected
+                                      ? "w-7 bg-[#60a5fa]/45"
+                                      : "w-9 bg-black/65 group-hover:w-7 group-hover:bg-[#60a5fa]/35"
+                                  }`}
+                                />
                               </div>
-                              {/* Grounded elliptical floor-shadow disc underneath */}
-                              <span
-                                aria-hidden="true"
-                                className="mt-2 h-1.5 w-9 rounded-full bg-black/65 blur-[2.5px] transition-all duration-300 group-hover:w-7 group-hover:bg-[#60a5fa]/35"
-                              />
-                            </div>
 
-                            <span className="mt-1.5 text-center font-sans text-[12px] font-medium leading-tight text-[#cbd5e1] transition-colors group-hover:text-[#f8fafc]">
-                              {skill.name}
-                            </span>
+                              <span
+                                className={`mt-1.5 text-center font-sans text-[12px] font-medium leading-tight transition-colors ${
+                                  isSelected
+                                    ? "text-[#93c5fd]"
+                                    : "text-[#cbd5e1] group-hover:text-[#f8fafc]"
+                                }`}
+                              >
+                                {skill.name}
+                              </span>
+                            </button>
                           </motion.li>
                         );
                       })}
@@ -101,6 +178,83 @@ export function TechSection() {
                 </div>
               ))}
             </div>
+
+            {/* Interactive cross-reference panel */}
+            <AnimatePresence>
+              {selectedSkill && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: "auto" }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.24, ease: "easeOut" }}
+                  className="overflow-hidden"
+                >
+                  <div className="mt-8 rounded-xl border border-[#60a5fa]/30 bg-[#09101d]/90 p-4 sm:p-5">
+                    <div className="flex items-center justify-between gap-3">
+                      <p className="font-mono text-xs text-[#93c5fd]">
+                        Used in{" "}
+                        <span className="font-semibold text-[#f8fafc]">
+                          {matchedProjects.length}
+                        </span>{" "}
+                        shipped{" "}
+                        {matchedProjects.length === 1 ? "project" : "projects"}{" "}
+                        for{" "}
+                        <span className="font-semibold text-[#60a5fa]">
+                          {selectedSkill.name}
+                        </span>
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedSkill(null)}
+                        aria-label="Clear selected technology"
+                        className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/15 text-[#94a3b8] transition hover:border-[#60a5fa]/60 hover:text-[#f8fafc]"
+                      >
+                        <X className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                    </div>
+
+                    {matchedProjects.length > 0 ? (
+                      <div className="mt-3.5 flex flex-wrap gap-2.5">
+                        {matchedProjects.map((project) => (
+                          <div
+                            key={project.id}
+                            className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-[#111c33] py-1.5 pr-2 pl-3.5 text-xs"
+                          >
+                            <span className="font-display font-semibold text-[#f8fafc]">
+                              {project.title}
+                            </span>
+                            <a
+                              href={project.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-0.5 rounded-full bg-[#60a5fa] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#0b1220] transition hover:bg-[#93c5fd]"
+                            >
+                              <span>Live</span>
+                              <ArrowUpRight className="h-2.5 w-2.5" aria-hidden="true" />
+                            </a>
+                            <a
+                              href={project.repoUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-0.5 rounded-full border border-white/15 px-2 py-0.5 font-mono text-[10px] text-[#cbd5e1] transition hover:border-[#60a5fa]/50"
+                            >
+                              <Code2 className="h-2.5 w-2.5" aria-hidden="true" />
+                              <span>Repo</span>
+                            </a>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="mt-2.5 text-xs text-[#94a3b8]">
+                        Core foundational / backend tool used across coursework,
+                        DSA problem solving, or freelance builds outside the 3
+                        featured repos.
+                      </p>
+                    )}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </SpotlightCard>
         </motion.div>
 

@@ -16,11 +16,13 @@ import {
   FolderGit2,
   Mail,
   Menu,
+  Search,
   User,
   X,
 } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import { BrandMark } from "@/components/BrandMark";
+import { CommandPalette } from "@/components/CommandPalette";
 import { ResumeButton } from "@/components/ResumeButton";
 import { SocialIcon } from "@/components/SocialIcon";
 
@@ -36,6 +38,7 @@ const NAV_LINKS = [
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
   const [activeId, setActiveId] = useState<string>("");
 
   const { scrollYProgress } = useScroll();
@@ -99,6 +102,18 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
+    const onShortcut = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setMobileOpen(false);
+        setPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", onShortcut);
+    return () => window.removeEventListener("keydown", onShortcut);
+  }, []);
+
+  useEffect(() => {
     if (!mobileOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setMobileOpen(false);
@@ -110,8 +125,9 @@ export function Navbar() {
   const githubUrl = PROFILE.socials[0].href;
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+    <>
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled || mobileOpen
           ? "border-b border-white/10 bg-[#0b1220]/88 backdrop-blur-xl shadow-[0_14px_38px_-20px_rgba(2,6,23,0.95)]"
           : "border-b border-transparent bg-[#0b1220]/35 backdrop-blur-sm"
@@ -170,7 +186,16 @@ export function Navbar() {
         </ul>
 
         {/* Desktop CTA pills */}
-        <div className="hidden shrink-0 items-center gap-2.5 lg:flex">
+        <div className="hidden shrink-0 items-center gap-2 lg:flex">
+          <button
+            type="button"
+            onClick={() => setPaletteOpen(true)}
+            aria-label="Open quick jump command palette (Ctrl+K)"
+            className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/15 bg-[#09101d]/80 px-3 font-mono text-[11px] text-[#94a3b8] transition hover:border-[#60a5fa]/55 hover:text-[#e2e8f0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60a5fa]"
+          >
+            <Search className="h-3.5 w-3.5 text-[#60a5fa]" aria-hidden="true" />
+            <span>⌘K</span>
+          </button>
           <ResumeButton
             className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/20 bg-[#111c33]/70 px-4 text-xs font-semibold text-[#e2e8f0] transition hover:border-[#60a5fa]/60 hover:bg-[#162442] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60a5fa]"
           />
@@ -225,10 +250,18 @@ export function Navbar() {
 
             <div className="relative mx-auto max-w-6xl space-y-4 px-5 py-5 sm:px-8">
               {/* Header meta row */}
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#60a5fa]">
-                  Quick Navigation
-                </span>
+              <div className="flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    setPaletteOpen(true);
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#60a5fa]/30 bg-[#09101d] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#93c5fd] transition hover:border-[#60a5fa]"
+                >
+                  <Search className="h-3 w-3 text-[#60a5fa]" aria-hidden="true" />
+                  <span>Quick Jump</span>
+                </button>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-[#34d399]/30 bg-[#34d399]/10 px-2.5 py-0.5 font-mono text-[10px] text-[#6ee7b7]">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#34d399]" />
                   {PROFILE.shortLocation}
@@ -334,6 +367,13 @@ export function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+
+      </header>
+
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+      />
+    </>
   );
 }
