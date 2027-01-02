@@ -27,20 +27,20 @@ const html = `<!doctype html>
       overflow: hidden;
       background: #0B1220;
       color: #F8FAFC;
-      font-family: "Segoe UI", Arial, sans-serif;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
     }
     .canvas {
       position: relative;
       width: 1200px;
       height: 630px;
-      padding: 68px 76px;
+      padding: 64px 72px 58px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       background:
-        radial-gradient(circle at 82% 24%, rgba(96, 165, 250, 0.24), transparent 44%),
-        radial-gradient(circle at 14% 88%, rgba(37, 99, 235, 0.18), transparent 42%),
-        linear-gradient(135deg, #0B1220 0%, #0F172A 55%, #09101D 100%);
+        radial-gradient(circle at 84% 26%, rgba(96, 165, 250, 0.24), transparent 44%),
+        radial-gradient(circle at 12% 90%, rgba(37, 99, 235, 0.18), transparent 44%),
+        linear-gradient(135deg, #0B1220 0%, #0F172A 56%, #09101D 100%);
     }
     .grid {
       position: absolute;
@@ -50,6 +50,15 @@ const html = `<!doctype html>
         linear-gradient(rgba(96,165,250,0.12) 1px, transparent 1px),
         linear-gradient(90deg, rgba(96,165,250,0.12) 1px, transparent 1px);
       background-size: 46px 46px;
+    }
+    .waves {
+      position: absolute;
+      right: -40px;
+      top: 0;
+      height: 630px;
+      width: 560px;
+      opacity: 0.52;
+      pointer-events: none;
     }
     .top-bar {
       position: absolute;
@@ -69,68 +78,87 @@ const html = `<!doctype html>
       display: flex;
       align-items: center;
       gap: 16px;
-      font-size: 26px;
+      font-size: 27px;
       font-weight: 700;
       letter-spacing: -0.02em;
     }
     .badge {
-      border: 1px solid rgba(96, 165, 250, 0.4);
-      background: rgba(17, 28, 51, 0.85);
-      color: #93C5FD;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid rgba(96, 165, 250, 0.42);
+      background: rgba(17, 28, 51, 0.88);
+      color: #CBD5E1;
       padding: 10px 20px;
       border-radius: 999px;
-      font-size: 16px;
+      font-size: 15px;
       font-family: Consolas, monospace;
       letter-spacing: 0.1em;
       text-transform: uppercase;
     }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #34D399;
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.9);
+    }
     .hero h1 {
-      font-size: 76px;
+      font-size: 64px;
       font-weight: 800;
       letter-spacing: -0.035em;
-      line-height: 1.06;
+      line-height: 1.07;
     }
     .accent {
       color: #60A5FA;
     }
     .subtitle {
-      margin-top: 18px;
-      font-size: 30px;
+      margin-top: 16px;
+      font-size: 28px;
       font-weight: 600;
       color: #93C5FD;
       letter-spacing: -0.01em;
     }
     .summary {
       margin-top: 18px;
-      max-width: 820px;
-      font-size: 22px;
-      line-height: 1.5;
+      max-width: 900px;
+      font-size: 20px;
+      line-height: 1.55;
       color: #94A3B8;
+      font-family: Consolas, monospace;
     }
     .footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
       border-top: 1px solid rgba(148, 163, 184, 0.22);
-      padding-top: 24px;
+      padding-top: 22px;
+      gap: 16px;
     }
     .pills {
       display: flex;
-      gap: 12px;
+      flex-wrap: nowrap;
+      gap: 10px;
     }
     .pill {
-      padding: 9px 18px;
+      padding: 8px 16px;
       border-radius: 999px;
-      border: 1px solid rgba(96, 165, 250, 0.32);
-      background: rgba(17, 28, 51, 0.9);
+      border: 1px solid rgba(96, 165, 250, 0.34);
+      background: rgba(17, 28, 51, 0.92);
       color: #E2E8F0;
-      font-size: 17px;
+      font-size: 15.5px;
       font-weight: 600;
+      white-space: nowrap;
+    }
+    .pill-active {
+      border-color: rgba(96, 165, 250, 0.55);
+      color: #93C5FD;
     }
     .url {
       font-family: Consolas, monospace;
-      font-size: 18px;
+      font-size: 16.5px;
       color: #60A5FA;
+      white-space: nowrap;
     }
   </style>
 </head>
@@ -138,6 +166,14 @@ const html = `<!doctype html>
   <div class="canvas">
     <div class="top-bar"></div>
     <div class="grid"></div>
+    <svg class="waves" viewBox="0 0 560 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M560 20C430 140 460 260 340 340C220 420 260 540 120 630" stroke="#60A5FA" stroke-opacity="0.28" stroke-width="1.4"/>
+      <path d="M560 65C450 175 475 280 365 360C255 440 285 555 160 630" stroke="#60A5FA" stroke-opacity="0.24" stroke-width="1.2"/>
+      <path d="M560 110C470 210 490 300 390 380C290 460 310 570 200 630" stroke="#93C5FD" stroke-opacity="0.20" stroke-width="1.1"/>
+      <path d="M560 155C485 245 505 320 415 400C325 480 340 580 240 630" stroke="#93C5FD" stroke-opacity="0.16" stroke-width="1"/>
+      <path d="M560 200C500 280 520 340 440 420C360 500 370 590 280 630" stroke="#E2E8F0" stroke-opacity="0.13" stroke-width="1"/>
+      <path d="M560 245C515 315 535 365 465 440C395 515 405 600 325 630" stroke="#60A5FA" stroke-opacity="0.18" stroke-width="1"/>
+    </svg>
 
     <div class="header">
       <div class="brand">
@@ -160,14 +196,15 @@ const html = `<!doctype html>
         </svg>
         <span>Ajayveer <span class="accent">Singh</span></span>
       </div>
-      <div class="badge">Noida, India</div>
+      <div class="badge"><span class="dot"></span><span>Noida, India · 4/4 Public</span></div>
     </div>
 
     <div class="hero">
       <h1>Full-Stack, Mobile &amp; <span class="accent">AI</span></h1>
-      <div class="subtitle">Building shipped web platforms, Android apps &amp; AI video studios</div>
+      <div class="subtitle">Web platforms, Android &amp; KMP apps, and GenAI workflows</div>
       <p class="summary">
-        TypeScript · Next.js 16 · React Native · Node.js · MongoDB Atlas · SQLite · Google Gemini · AWS S3
+        TypeScript · Next.js 16 · React Native · Kotlin KMP · Node.js<br/>
+        MongoDB Atlas · SQLite · Gemini · RAG / GenAI · AWS S3
       </p>
     </div>
 
@@ -176,6 +213,7 @@ const html = `<!doctype html>
         <span class="pill">PulseBalance v1.0.0</span>
         <span class="pill">TeachScene AI</span>
         <span class="pill">Marry Mint</span>
+        <span class="pill pill-active">Orvio Player</span>
       </div>
       <div class="url">ajayveersingh901.github.io/portfolio</div>
     </div>
@@ -195,6 +233,7 @@ execFileSync(
     "--headless=new",
     "--disable-gpu",
     "--hide-scrollbars",
+    "--force-device-scale-factor=1",
     "--window-size=1200,630",
     `--screenshot=${PNG_OUT}`,
     fileUrl,
@@ -202,5 +241,6 @@ execFileSync(
   { stdio: "inherit" }
 );
 
+fs.rmSync(HTML_OUT, { force: true });
 const stat = fs.statSync(PNG_OUT);
 console.log(`Generated ${PNG_OUT} (${stat.size} bytes)`);
