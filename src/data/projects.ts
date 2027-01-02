@@ -6,22 +6,31 @@ export interface ProjectSlide {
   caption: string;
 }
 
+export interface ProjectMilestone {
+  step: string;
+  label: string;
+  done: boolean;
+  current?: boolean;
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
   subtitle: string;
   timeline: string;
+  updatedLabel: string;
   status: string;
   categories: ProjectCategory[];
   summary: string;
   highlights: string[];
   stack: string[];
   architectureNote: string;
-  liveUrl: string;
+  liveUrl?: string;
   repoUrl: string;
   apkUrl?: string;
   slides?: ProjectSlide[];
-  previewKind: "pulsebalance" | "teachscene" | "marrymint";
+  milestones?: ProjectMilestone[];
+  previewKind: "pulsebalance" | "teachscene" | "marrymint" | "orvio";
 }
 
 export const PROJECT_FILTERS = ["All", "Mobile", "AI", "Full-Stack"] as const;
@@ -33,18 +42,19 @@ export const PROJECTS: ProjectItem[] = [
     title: "PulseBalance",
     subtitle: "Offline-First Android Workout Tracker",
     timeline: "Dec 2026 – Present",
+    updatedLabel: "Updated Dec 2026",
     status: "v1.0.0 Shipped",
     categories: ["Mobile"],
     summary:
-      "100% free, ad-free, zero-login Android workout tracker with 168 custom offline exercise diagrams, 3 workout engines, exact AlarmManager timers, SQLite WAL v5, and 43/43 passing unit tests.",
+      "100% free, ad-free, zero-login Android workout tracker with 488 custom offline exercise diagrams, 8 body-area Collections, 36 routines, DB v7, and 53/53 passing unit tests.",
     highlights: [
-      "168 custom offline Male & Female exercise diagrams across 84 exercises and 28 routines",
+      "488 custom offline Male & Female exercise diagrams (7.71 MB total) across 244 exercises",
+      "8 body-area Collections and 36 guided starter routines with Edit Custom Routine & Edit Copy",
       "3 workout engines: Set & Rep Tracker, Guided Timer, and Session Logger",
-      "Exact Android lock-screen rest timers powered by AlarmManager",
-      "Local SQLite (WAL, v5) persistence paired with Zustand state management",
-      "8-week SVG progress charts and cross-session PR recalculation",
-      "Local JSON backup & restore with zero login, zero ads, and zero cloud tracking",
-      "43/43 automated unit tests passing on real-device verified builds",
+      "Exact Android lock-screen rest timers powered by AlarmManager (alarmClock delivery)",
+      "Local SQLite (WAL, v7) persistence with optional local Profile & Goals (zero BMI) and Zustand",
+      "8-week SVG progress charts, cross-session PR recalculation, and local JSON backup & restore",
+      "53/53 automated unit tests passing (node:test) on real-device verified builds",
     ],
     stack: [
       "React Native",
@@ -56,7 +66,7 @@ export const PROJECTS: ProjectItem[] = [
       "react-native-svg",
       "EAS Build",
     ],
-    architectureNote: "100% Local · Zero Auth · Zero Ads",
+    architectureNote: "100% Local · Zero Auth · Zero Ads · DB v7",
     liveUrl: "https://ajayveersingh901.github.io/pulsebalance/",
     repoUrl: "https://github.com/AjayveerSingh901/pulsebalance",
     apkUrl:
@@ -64,39 +74,39 @@ export const PROJECTS: ProjectItem[] = [
     previewKind: "pulsebalance",
     slides: [
       {
-        src: "/images/pulsebalance/01-hero.png",
+        src: "/images/pulsebalance/01-hero.jpg",
         label: "Hero",
         caption: "PulseBalance v1.0.0 — zero-login, ad-free Android workout tracker",
       },
       {
-        src: "/images/pulsebalance/02-library.png",
+        src: "/images/pulsebalance/02-library.jpg",
         label: "Library",
-        caption: "84 exercises & 28 curated routines available completely offline",
+        caption: "244 exercises, 8 body-area Collections & 36 curated routines offline",
       },
       {
-        src: "/images/pulsebalance/03-strength.png",
+        src: "/images/pulsebalance/03-strength.jpg",
         label: "Strength",
         caption: "Set & Rep Tracker with warm-up sets and cross-session PR tracking",
       },
       {
-        src: "/images/pulsebalance/04-timer.png",
+        src: "/images/pulsebalance/04-timer.jpg",
         label: "Timer",
         caption: "Exact Android lock-screen rest timers via AlarmManager",
       },
       {
-        src: "/images/pulsebalance/05-progress.png",
+        src: "/images/pulsebalance/05-progress.jpg",
         label: "Progress",
         caption: "8-week SVG progress charts and recalculated personal records",
       },
       {
-        src: "/images/pulsebalance/06-privacy.png",
+        src: "/images/pulsebalance/06-privacy.jpg",
         label: "Privacy",
-        caption: "Local SQLite WAL storage with one-tap JSON backup & restore",
+        caption: "Local SQLite WAL v7 storage with one-tap JSON backup & restore",
       },
       {
-        src: "/images/pulsebalance/07-diagrams.png",
+        src: "/images/pulsebalance/07-diagrams.jpg",
         label: "Diagrams",
-        caption: "168 custom offline Male & Female exercise illustrations",
+        caption: "488 custom offline Male & Female two-pose exercise illustrations",
       },
     ],
   },
@@ -105,6 +115,7 @@ export const PROJECTS: ProjectItem[] = [
     title: "TeachScene AI",
     subtitle: "AI-Powered Educational Video Creation Platform",
     timeline: "Jan 2026 – Present",
+    updatedLabel: "Updated Dec 2026",
     status: "Live Studio",
     categories: ["AI", "Full-Stack"],
     summary:
@@ -141,8 +152,9 @@ export const PROJECTS: ProjectItem[] = [
     id: "marry-mint",
     title: "Marry Mint",
     subtitle: "Indian Wedding Planning Workspace",
-    timeline: "Nov 2026",
-    status: "Live Product",
+    timeline: "Nov 2026 – Present",
+    updatedLabel: "Updated Dec 2026",
+    status: "Live · Actively Updating",
     categories: ["Full-Stack"],
     summary:
       "Shared role-based wedding workspace for couples & families featuring private no-account guest invitations, RSVP links, Argon2id sessions, and AWS S3 photo sharing.",
@@ -167,5 +179,42 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: "https://marrymint.site",
     repoUrl: "https://github.com/AjayveerSingh901/marry-mint",
     previewKind: "marrymint",
+  },
+  {
+    id: "orvio-player",
+    title: "Orvio Player",
+    subtitle: "Kotlin Multiplatform Video & Music Player",
+    timeline: "Dec 2026 – Present",
+    updatedLabel: "Updated Jan 2027",
+    status: "In Development · Step 2.3",
+    categories: ["Mobile"],
+    summary:
+      "Cross-platform local video & music player built in Kotlin Multiplatform with shared core models, Room KMP schema v1, runtime media permissions, and a MediaStore scanner.",
+    highlights: [
+      "Phase 0 documentation & Step 1.1 Stitch UI suite with synced design tokens",
+      "Android & Kotlin Multiplatform (KMP) skeleton split cleanly into androidApp and shared",
+      "Shared core domain models and abstract PlayerEngine contract for playback decoupling",
+      "Orvio theme and floating navigation dock completing Phase 1 foundation",
+      "Room KMP setup with local database entities and schema v1 (Step 2.1)",
+      "Runtime media permission flow (Step 2.2) and MediaStore local scanner (Step 2.3)",
+    ],
+    stack: ["Kotlin", "KMP", "Android", "Room KMP", "MediaStore", "Gradle"],
+    architectureNote: "KMP Shared Core · Room v1 · MediaStore",
+    repoUrl: "https://github.com/AjayveerSingh901/OrvioPlayer",
+    previewKind: "orvio",
+    milestones: [
+      { step: "1.1", label: "Stitch UI suite & token sync", done: true },
+      { step: "1.2", label: "Android & KMP skeleton", done: true },
+      { step: "1.3", label: "Core models & PlayerEngine", done: true },
+      { step: "1.5", label: "Theme & floating dock", done: true },
+      { step: "2.1", label: "Room KMP entities & schema v1", done: true },
+      { step: "2.2", label: "Runtime media permissions", done: true },
+      {
+        step: "2.3",
+        label: "MediaStore local scanner",
+        done: true,
+        current: true,
+      },
+    ],
   },
 ];

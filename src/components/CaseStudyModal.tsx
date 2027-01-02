@@ -129,6 +129,9 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
                 <span className="font-mono text-xs text-[#94a3b8]">
                   {project.timeline}
                 </span>
+                <span className="rounded-full border border-white/12 bg-white/[0.04] px-2 py-0.5 font-mono text-[10px] text-[#cbd5e1]">
+                  {project.updatedLabel}
+                </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-[#34d399]/30 bg-[#34d399]/10 px-2.5 py-0.5 font-mono text-[10.5px] text-[#6ee7b7]">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#34d399]" />
                   {project.status}
@@ -267,24 +270,39 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
                   </p>
 
                   <div className="mt-4 flex flex-col gap-2.5">
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-shimmer inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-[#60a5fa] px-4 text-sm font-semibold text-[#0b1220] transition hover:bg-[#93c5fd]"
-                    >
-                      <span>Open Live Site</span>
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    </a>
-                    <a
-                      href={project.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full border border-white/20 bg-[#111c33] px-4 text-sm font-medium text-[#e2e8f0] transition hover:border-[#60a5fa]/60"
-                    >
-                      <Code2 className="h-4 w-4 text-[#93c5fd]" aria-hidden="true" />
-                      <span>View GitHub Source</span>
-                    </a>
+                    {project.liveUrl ? (
+                      <>
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-shimmer inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-[#60a5fa] px-4 text-sm font-semibold text-[#0b1220] transition hover:bg-[#93c5fd]"
+                        >
+                          <span>Open Live Site</span>
+                          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                        </a>
+                        <a
+                          href={project.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full border border-white/20 bg-[#111c33] px-4 text-sm font-medium text-[#e2e8f0] transition hover:border-[#60a5fa]/60"
+                        >
+                          <Code2 className="h-4 w-4 text-[#93c5fd]" aria-hidden="true" />
+                          <span>View GitHub Source</span>
+                        </a>
+                      </>
+                    ) : (
+                      <a
+                        href={project.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-shimmer inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-[#60a5fa] px-4 text-sm font-semibold text-[#0b1220] transition hover:bg-[#93c5fd]"
+                      >
+                        <Code2 className="h-4 w-4" aria-hidden="true" />
+                        <span>View GitHub Source</span>
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </a>
+                    )}
                     {project.apkUrl && (
                       <a
                         href={project.apkUrl}

@@ -162,8 +162,45 @@ body {
   animation: marquee-scroll 32s linear infinite;
 }
 
-.marquee-track:hover {
+.marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 36s linear infinite reverse;
+}
+
+.marquee-track:hover,
+.marquee-track-reverse:hover {
   animation-play-state: paused;
+}
+
+/* Typewriter blinking vertical cursor */
+@keyframes cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-cursor-blink {
+  animation: cursor-blink 0.85s step-end infinite;
+}
+
+/* Slow orbital ring rotation behind Hero hub */
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orbit-spin {
+  animation: orbit-spin 24s linear infinite;
 }
 
 /* Mouse-tracking radial spotlight card surface */
@@ -261,10 +298,14 @@ body {
   .animate-scroll-dot,
   .animate-pulse-ring,
   .animate-eq-bar,
-  .marquee-track {
+  .animate-cursor-blink,
+  .animate-orbit-spin,
+  .marquee-track,
+  .marquee-track-reverse {
     animation: none !important;
   }
-  .marquee-track {
+  .marquee-track,
+  .marquee-track-reverse {
     flex-wrap: wrap;
     width: auto;
     justify-content: center;
@@ -277,8 +318,8 @@ body {
 /* Crisp 1-page ATS PDF output when clicking Save PDF on /resume */
 @media print {
   @page {
-    size: A4;
-    margin: 0.34in 0.42in;
+    size: A4 portrait;
+    margin: 0.28in 0.36in;
   }
   html,
   body {
@@ -292,9 +333,11 @@ body {
   }
   .resume-print-sheet {
     max-width: 100% !important;
+    width: 100% !important;
     margin: 0 !important;
     padding: 0 !important;
     border: none !important;
+    border-radius: 0 !important;
     box-shadow: none !important;
     background: #ffffff !important;
     color: #0f172a !important;

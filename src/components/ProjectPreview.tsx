@@ -1,7 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { CheckCircle2, Film, ImageIcon, Sparkles, Users } from "lucide-react";
+import {
+  CheckCircle2,
+  Film,
+  GitCommitHorizontal,
+  ImageIcon,
+  Sparkles,
+  Users,
+} from "lucide-react";
 import type { ProjectItem } from "@/data/projects";
 import { withBasePath } from "@/lib/site";
 
@@ -162,6 +169,70 @@ export function ProjectPreview({
                 <span className="h-1.5 w-1.5 rounded-full bg-[#60a5fa]" />
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (project.previewKind === "orvio") {
+    const milestones = project.milestones ?? [];
+    return (
+      <div
+        aria-hidden="true"
+        className={`relative flex min-h-[228px] w-full flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-[#070e1c] p-3.5 sm:aspect-[16/10] sm:min-h-0 sm:p-4 ${className}`}
+      >
+        <div className="pointer-events-none absolute inset-0 opacity-25 [background-image:linear-gradient(rgba(96,165,250,0.1)_1px,transparent_1px),linear-gradient(90deg,rgba(96,165,250,0.1)_1px,transparent_1px)] [background-size:20px_20px]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(96,165,250,0.18),transparent_58%)]" />
+
+        <div className="relative flex flex-1 flex-col justify-between gap-2.5">
+          {/* Header status row */}
+          <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#93c5fd]">
+            <span className="inline-flex items-center gap-1.5 truncate">
+              <GitCommitHorizontal className="h-3.5 w-3.5 shrink-0 text-[#60a5fa]" />
+              <span>Build Milestones · KMP</span>
+            </span>
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#60a5fa]/35 bg-[#60a5fa]/12 px-2 py-0.5 text-[9.5px] text-[#93c5fd]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#60a5fa]" />
+              Active · 2.3
+            </span>
+          </div>
+
+          {/* Clean real-commit milestone list (no decorative media-player UI) */}
+          <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+            {milestones.map((m) => (
+              <div
+                key={m.step}
+                className={`flex items-center gap-2 rounded-lg border px-2.5 py-1.5 ${
+                  m.current
+                    ? "border-[#60a5fa]/55 bg-[#162849]/95 sm:col-span-2"
+                    : "border-white/10 bg-[#0f192d]/85"
+                }`}
+              >
+                <CheckCircle2
+                  className={`h-3 w-3 shrink-0 ${
+                    m.current ? "text-[#60a5fa]" : "text-[#34d399]"
+                  }`}
+                />
+                <span className="shrink-0 font-mono text-[8.5px] font-medium text-[#93c5fd]">
+                  {m.step}
+                </span>
+                <span className="truncate font-mono text-[8.5px] text-[#e2e8f0]">
+                  {m.label}
+                </span>
+                {m.current && (
+                  <span className="ml-auto hidden shrink-0 font-mono text-[8px] uppercase tracking-wider text-[#93c5fd] sm:inline">
+                    Latest
+                  </span>
+                )}
+              </div>
+            ))}
+          </div>
+
+          {/* Architecture summary footer */}
+          <div className="flex items-center justify-between font-mono text-[9.5px] text-[#94a3b8]">
+            <span>androidApp · shared · Room v1</span>
+            <span className="text-[#93c5fd]">{milestones.length} steps logged</span>
           </div>
         </div>
       </div>

@@ -8,6 +8,7 @@ import {
   useSpring,
 } from "framer-motion";
 import {
+  Activity,
   ArrowUpRight,
   Award,
   Briefcase,
@@ -28,9 +29,10 @@ import { SocialIcon } from "@/components/SocialIcon";
 
 const NAV_LINKS = [
   { id: "about", label: "About", hint: "Intro & focus", icon: User },
-  { id: "experience", label: "Experience", hint: "Tech Titans", icon: Briefcase },
+  { id: "now", label: "Now", hint: "Workflow & active", icon: Activity },
+  { id: "experience", label: "Experience", hint: "Freelance & startup", icon: Briefcase },
   { id: "tech", label: "Tech", hint: "Core stack", icon: Cpu },
-  { id: "projects", label: "Projects", hint: "3 live builds", icon: FolderGit2 },
+  { id: "projects", label: "Projects", hint: "4 public builds", icon: FolderGit2 },
   { id: "achievements", label: "Achievements", hint: "Proof & B.Sc.", icon: Award },
   { id: "contact", label: "Contact", hint: "Let's connect", icon: Mail },
 ] as const;
@@ -165,7 +167,7 @@ export function Navbar() {
               <li key={link.id}>
                 <a
                   href={`#${link.id}`}
-                  className={`relative inline-flex items-center whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60a5fa] ${
+                  className={`relative inline-flex items-center whitespace-nowrap rounded-md px-2 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60a5fa] xl:px-2.5 ${
                     isActive
                       ? "text-[#f8fafc]"
                       : "text-[#94a3b8] hover:text-[#e2e8f0]"
@@ -176,7 +178,7 @@ export function Navbar() {
                     <motion.span
                       layoutId="nav-active-underline"
                       transition={{ type: "spring", stiffness: 360, damping: 32 }}
-                      className="gradient-bar absolute inset-x-3 bottom-0.5 h-[2px] rounded-full"
+                      className="gradient-bar absolute inset-x-2 bottom-0.5 h-[2px] rounded-full xl:inset-x-2.5"
                     />
                   )}
                 </a>
@@ -191,10 +193,10 @@ export function Navbar() {
             type="button"
             onClick={() => setPaletteOpen(true)}
             aria-label="Open quick jump command palette (Ctrl+K)"
-            className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/15 bg-[#09101d]/80 px-3 font-mono text-[11px] text-[#94a3b8] transition hover:border-[#60a5fa]/55 hover:text-[#e2e8f0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60a5fa]"
+            className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/15 bg-[#09101d]/80 px-2.5 font-mono text-[11px] text-[#94a3b8] transition hover:border-[#60a5fa]/55 hover:text-[#e2e8f0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60a5fa] xl:px-3"
           >
             <Search className="h-3.5 w-3.5 text-[#60a5fa]" aria-hidden="true" />
-            <span>⌘K</span>
+            <span className="hidden xl:inline">⌘K</span>
           </button>
           <ResumeButton
             className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/20 bg-[#111c33]/70 px-4 text-xs font-semibold text-[#e2e8f0] transition hover:border-[#60a5fa]/60 hover:bg-[#162442] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60a5fa]"

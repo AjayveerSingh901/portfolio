@@ -43,7 +43,7 @@ export function ProjectsSection() {
           <SectionHeading
             eyebrow="SELECTED WORK"
             title="Projects"
-            subtitle="Three public, shipped products spanning Android mobile engineering, AI video pipelines, and full-stack web workspaces."
+            subtitle="Four public projects spanning Android & Kotlin Multiplatform, AI video pipelines, and full-stack web workspaces."
           />
 
           <div
@@ -80,114 +80,128 @@ export function ProjectsSection() {
           </div>
         </div>
 
-        {/* Equal-height responsive project grid */}
+        {/* Equal-height responsive 2x2 project grid */}
         <motion.div
           layout
-          className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+          className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2"
         >
           <AnimatePresence mode="popLayout">
-            {visibleProjects.map((project, idx) => {
-              const spanTabletThird =
-                filter === "All" && idx === 2
-                  ? "md:col-span-2 lg:col-span-1"
-                  : "";
-              return (
-                <motion.article
-                  key={project.id}
-                  layout
-                  initial={{ opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{
-                    duration: 0.35,
-                    delay: idx * 0.05,
-                    ease: "easeOut",
-                  }}
-                  className={`h-full ${spanTabletThird}`}
-                >
-                  <SpotlightCard className="group flex h-full flex-col p-4 sm:p-5">
-                    {/* Clickable preview stage */}
-                    <button
-                      type="button"
-                      onClick={() => setSelectedProject(project)}
-                      aria-label={`Open ${project.title} case study`}
-                      className="block w-full rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60a5fa]"
-                    >
-                      <ProjectPreview project={project} />
-                    </button>
+            {visibleProjects.map((project, idx) => (
+              <motion.article
+                key={project.id}
+                layout
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{
+                  duration: 0.35,
+                  delay: idx * 0.05,
+                  ease: "easeOut",
+                }}
+                className="h-full"
+              >
+                <SpotlightCard className="group flex h-full flex-col p-4 sm:p-5">
+                  {/* Clickable preview stage */}
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProject(project)}
+                    aria-label={`Open ${project.title} case study`}
+                    className="block w-full rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60a5fa]"
+                  >
+                    <ProjectPreview project={project} />
+                  </button>
 
-                    {/* Title + meta */}
-                    <div className="mt-4 flex items-start justify-between gap-3">
-                      <div className="min-w-0">
-                        <h3 className="font-display text-xl font-bold tracking-tight text-[#f8fafc] transition-colors group-hover:text-[#93c5fd]">
-                          {project.title}
-                        </h3>
-                        <p className="mt-0.5 font-mono text-[11px] text-[#94a3b8]">
+                  {/* Title + meta + Idea D Updated badge */}
+                  <div className="mt-4 flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <h3 className="font-display text-xl font-bold tracking-tight text-[#f8fafc] transition-colors group-hover:text-[#93c5fd]">
+                        {project.title}
+                      </h3>
+                      <div className="mt-1 flex flex-wrap items-center gap-2">
+                        <span className="font-mono text-[11px] text-[#94a3b8]">
                           {project.timeline}
-                        </p>
+                        </span>
+                        <span className="rounded-full border border-white/12 bg-white/[0.04] px-2 py-0.5 font-mono text-[9.5px] text-[#cbd5e1]">
+                          {project.updatedLabel}
+                        </span>
                       </div>
-                      <span className="shrink-0 rounded-full border border-[#60a5fa]/25 bg-[#60a5fa]/10 px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#93c5fd]">
-                        {project.categories.join(" · ")}
+                    </div>
+                    <span className="shrink-0 rounded-full border border-[#60a5fa]/25 bg-[#60a5fa]/10 px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#93c5fd]">
+                      {project.categories.join(" · ")}
+                    </span>
+                  </div>
+
+                  {/* Concise summary */}
+                  <p className="mt-3 text-[14px] leading-relaxed text-[#94a3b8]">
+                    {project.summary}
+                  </p>
+
+                  {/* Stack pills (top 5 concise pills on card; full list in modal) */}
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {project.stack.slice(0, 5).map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-md border border-white/10 bg-[#09101d] px-2 py-0.5 font-mono text-[10.5px] text-[#cbd5e1]"
+                      >
+                        {tech}
                       </span>
-                    </div>
+                    ))}
+                    {project.stack.length > 5 && (
+                      <span className="rounded-md border border-white/8 bg-white/[0.03] px-2 py-0.5 font-mono text-[10.5px] text-[#94a3b8]">
+                        +{project.stack.length - 5}
+                      </span>
+                    )}
+                  </div>
 
-                    {/* Concise summary */}
-                    <p className="mt-3 text-[14px] leading-relaxed text-[#94a3b8]">
-                      {project.summary}
-                    </p>
-
-                    {/* Stack pills (top 5 concise pills on card; full list in modal) */}
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      {project.stack.slice(0, 5).map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded-md border border-white/10 bg-[#09101d] px-2 py-0.5 font-mono text-[10.5px] text-[#cbd5e1]"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                      {project.stack.length > 5 && (
-                        <span className="rounded-md border border-white/8 bg-white/[0.03] px-2 py-0.5 font-mono text-[10.5px] text-[#94a3b8]">
-                          +{project.stack.length - 5}
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Bottom-pinned action row (clean single line on desktop) */}
-                    <div className="mt-auto pt-5">
-                      <div className="flex flex-wrap items-center gap-1.5 border-t border-white/10 pt-4">
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn-shimmer inline-flex min-h-[34px] items-center gap-1 whitespace-nowrap rounded-full bg-[#60a5fa] px-3 text-[11.5px] font-semibold text-[#0b1220] transition hover:bg-[#93c5fd]"
-                        >
-                          <span>Live Demo</span>
-                          <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-                        </a>
+                  {/* Bottom-pinned action row */}
+                  <div className="mt-auto pt-5">
+                    <div className="flex flex-wrap items-center gap-2 border-t border-white/10 pt-4">
+                      {project.liveUrl ? (
+                        <>
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-shimmer inline-flex min-h-[34px] items-center gap-1 whitespace-nowrap rounded-full bg-[#60a5fa] px-3.5 text-[11.5px] font-semibold text-[#0b1220] transition hover:bg-[#93c5fd]"
+                          >
+                            <span>Live Demo</span>
+                            <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                          </a>
+                          <a
+                            href={project.repoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-[34px] items-center gap-1 whitespace-nowrap rounded-full border border-white/18 bg-[#09101d] px-3 text-[11.5px] font-medium text-[#e2e8f0] transition hover:border-[#60a5fa]/60"
+                          >
+                            <Code2 className="h-3 w-3 text-[#93c5fd]" aria-hidden="true" />
+                            <span>Source</span>
+                          </a>
+                        </>
+                      ) : (
                         <a
                           href={project.repoUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-[34px] items-center gap-1 whitespace-nowrap rounded-full border border-white/18 bg-[#09101d] px-2.5 text-[11.5px] font-medium text-[#e2e8f0] transition hover:border-[#60a5fa]/60"
+                          className="btn-shimmer inline-flex min-h-[34px] items-center gap-1.5 whitespace-nowrap rounded-full bg-[#60a5fa] px-3.5 text-[11.5px] font-semibold text-[#0b1220] transition hover:bg-[#93c5fd]"
                         >
-                          <Code2 className="h-3 w-3 text-[#93c5fd]" aria-hidden="true" />
+                          <Code2 className="h-3 w-3" aria-hidden="true" />
                           <span>Source</span>
+                          <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                         </a>
-                        <button
-                          type="button"
-                          onClick={() => setSelectedProject(project)}
-                          className="ml-auto inline-flex min-h-[34px] items-center gap-1 whitespace-nowrap rounded-full px-2 text-[11.5px] font-medium text-[#93c5fd] transition hover:bg-[#60a5fa]/12 hover:text-[#f8fafc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60a5fa]"
-                        >
-                          <Maximize2 className="h-3 w-3" aria-hidden="true" />
-                          <span>Details</span>
-                        </button>
-                      </div>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProject(project)}
+                        className="ml-auto inline-flex min-h-[34px] items-center gap-1 whitespace-nowrap rounded-full px-2.5 text-[11.5px] font-medium text-[#93c5fd] transition hover:bg-[#60a5fa]/12 hover:text-[#f8fafc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60a5fa]"
+                      >
+                        <Maximize2 className="h-3 w-3" aria-hidden="true" />
+                        <span>Details</span>
+                      </button>
                     </div>
-                  </SpotlightCard>
-                </motion.article>
-              );
-            })}
+                  </div>
+                </SpotlightCard>
+              </motion.article>
+            ))}
           </AnimatePresence>
         </motion.div>
 

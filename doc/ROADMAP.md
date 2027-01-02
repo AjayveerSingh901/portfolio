@@ -1,117 +1,64 @@
 # Implementation Roadmap — Ajayveer Singh Developer Portfolio
 
-> **Workflow Rule (Every Step):** `Discuss → Code → Code Review → Manual Test (1440px / 768–1024px / 390px) → Commit & Push`
+> **Workflow Rule (Manual Gate at Every Step):** `Discuss → Code → Code Review → Fix Findings → Manual Test (1440px / 768–1024px / 390px) → Commit & Push → README Update`
 > **Project Root:** `C:\Users\ajayv\.gemini\antigravity\scratch\portfolio`
-> **Last Updated:** 2026-12-28
+> **Live Site:** `https://ajayveersingh901.github.io/portfolio/`
+> **Last Updated:** 2027-01-02
 
 ---
 
-## Phase 0 — Documentation & Decisions *(Current Step)*
-- [x] Inspect reference portfolio (`https://amnakhan1323.github.io/Portfolio/`) and note strengths + concrete defects.
-- [x] Verify existing local assets (`pulsebalance/store-assets/slides/01-hero.png`–`07-diagrams.png`).
-- [x] Create `doc/PRD.md`, `doc/DESIGN_SYSTEM.md`, `doc/ROADMAP.md`, and `doc/PROJECT_STATUS.md`.
-- [x] **Verify Public GitHub Repos:** Confirmed `pulsebalance`, `Teach-Scene-AI`, and `marry-mint` are all public, and pulled verified technical details from their READMEs.
-- [x] **User Confirmations Integrated:** `B.Sc. Computer Science` (MJPRU), startup-scoped Tech Titans bullets, and `Source` links enabled for all 3 projects.
-- [ ] **User Green Light:** Approve docs & confirm start of Phase 1.
+## v1 Launch (Phases 0–8) — *Complete & Live*
 
-> **Gate:** Do NOT write any application code until Phase 0 is approved.
-
----
-
-## Phase 0.5 — Design Stage (Stitch) *(Review Ready)*
-- [x] Create Stitch project (`projects/12267605756126012762`) & design system (`assets/10252813102229286951`) matching `doc/DESIGN_SYSTEM.md`.
-- [x] Generate Desktop Portfolio, Mobile (390px), and PulseBalance Case-Study Modal screens.
-- [ ] **User Review & Approval:** Lock visual layout, spacing, and card hierarchy (or tweak in Stitch) before Phase 1 coding.
+- [x] **Phase 0 — Documentation & Decisions:** Created `doc/PRD.md`, `doc/DESIGN_SYSTEM.md`, `doc/ROADMAP.md`, `doc/PROJECT_STATUS.md`. Verified public GitHub repos & `B.Sc. Computer Science` (MJPRU, Grade A).
+- [x] **Phase 0.5 — Visual Design Stage (Stitch):** Project `12267605756126012762`, design system tokens, and Kinetic Motion & Atmosphere spec.
+- [x] **Phase 1 — Scaffold & Design Tokens (`93c628e`):** Next.js 16.5.3 static export, React 19, TypeScript strict, Tailwind CSS v4, `framer-motion`, `lucide-react`, `cobe`, typed `src/data/*`, GitHub Actions deploy workflow.
+- [x] **Phase 2 — Navbar, Scroll Progress & Hero (`bc5a93c`):** `BrandMark` mascot SVG, `Navbar` with `layoutId` active underline & glassmorphic command drawer, `HeroCanvas`, `HeroVisual`, `MotionProvider`.
+- [x] **Phase 3 — Overview Pillars & Experience (`a6878ee`):** `SectionHeading`, `SpotlightCard`, looping `PillarDiagram` SVGs, Freelance + Tech Titans continuous glowing timeline.
+- [x] **Phase 4 — Technologies Grid & Marquee (`dc792dc`):** Inline brand SVGs (`TechIcon`), halo glow, floor shadows, continuous CSS marquee.
+- [x] **Phase 5 — Projects Grid & Case-Study Modal (`085d3ad`):** Filter tabs, 7-slide PulseBalance modal gallery, animated TeachScene AI & Marry Mint previews.
+- [x] **Phase 6 — Achievements & Education (`f42fc87`):** `StarfieldCanvas`, 3 proof cards + `B.Sc. Computer Science` Grade A card, 9:16 Reels upgrade for TeachScene AI.
+- [x] **Phase 7 — Contact, 3D Globe & Footer (`f331332`):** Draggable `cobe` Noida globe, Copy Email, Web3Forms API + `mailto:` fallback, compact 2-row Footer.
+- [x] **Phase 8 — SEO, QA & GitHub Pages Launch (`64415c8`–`e144f77`):** OG image, mascot favicon, `robots.txt`, `sitemap.xml`, live Web3Forms `HTTP 200`, `⌘K` Quick Jump Command Palette, interactive Tech Stack cross-reference, GitHub Pages deployed.
 
 ---
 
-## Phase 1 — Project Scaffold & Design Tokens *(Complete)*
-**Goal:** Clean runnable static-export Next.js repo with exact palette, fonts, layout shell, and centralized typed data.
-- [x] Initialize Git repo (`AjayveerSingh901/portfolio`) + Next.js 16.5.3 (App Router), TypeScript strict mode, Tailwind CSS v4, `framer-motion`, `lucide-react`, `cobe`.
-- [x] Configure `next.config.ts` for **GitHub Pages static export**: `output: "export"`, `images: { unoptimized: true }`, `basePath: "/portfolio"` (and `.nojekyll` + GitHub Actions deploy workflow).
-- [x] Configure `Space Grotesk`, `Inter`, and `JetBrains Mono` via `next/font/google`.
-- [x] Add CSS variables & Tailwind theme tokens + kinetic keyframes from `doc/DESIGN_SYSTEM.md` (`#0B1220`, `#111C33`, `#60A5FA`, `#E2E8F0`, `#F8FAFC`).
-- [x] Create typed data layer under `src/data/` (`profile.ts`, `experience.ts`, `skills.ts`, `projects.ts`, `achievements.ts`).
-- [x] Copy & verify PulseBalance slides (`01-hero.png`–`07-diagrams.png`) into `public/images/pulsebalance/`.
-- [x] Configure base SEO metadata, `overflow-x: clip`, reduced-motion rules, and skip-to-content link.
-- **Verify:** `npm run typecheck`, `npm run lint`, and `npm run build:pages` all pass (`out/.nojekyll`, PDF, 7 slides, rewritten `/portfolio/` links verified).
-- **Commit:** `chore: scaffold portfolio project and design system tokens`
+## v2 Upgrade — *Working Style, Active Focus, 4th Project & Refreshed Media*
+
+### Step 1 — Coding *(Done — Awaiting Code Review Gate)*
+- [x] Refresh `public/images/pulsebalance/` to updated 31 Dec 2026 `.jpg` slides (`01-hero.jpg`–`07-diagrams.jpg`, ~438 KB total).
+- [x] Update `src/data/profile.ts`: `Full-Stack, Mobile & AI Engineer` positioning, `CYCLING_ROLES`, `BUILD_PHILOSOPHY`, `WORKFLOW_STEPS` (5 real proof notes), `NOW_ITEMS`, Kotlin KMP mobile pillar tag.
+- [x] Update `src/data/projects.ts`: PulseBalance Step `8.5` stats (`488` diagrams, `244` exercises, `8` Collections, `36` routines, `DB v7`, `53/53` tests), `Updated` date badges (Idea D), and add **`Orvio Player`** (`Step 2.3`, public repo, real-commit milestones).
+- [x] Update `src/data/skills.ts` & `src/components/TechIcon.tsx`: add **`Kotlin`** & **`RAG / GenAI`** chips (`lg:grid-cols-9` single desktop row for Data/AI/Cloud).
+- [x] Update `src/data/achievements.ts`: `PulseBalance` **`53/53 Tests`**, `488` diagrams, `244` exercises, `DB v7`.
+- [x] Update `src/components/Hero.tsx` (smooth fixed-height cycling role subtitle) & `src/components/HeroVisual.tsx` (**Idea B**: `4/4 Public` Hub + `53/53 Unit Tests` pill).
+- [x] Build `src/components/NowSection.tsx` (**Ideas A & C**: interactive 5-step workflow + Currently Building) and mount right after `AboutSection` in `src/app/page.tsx`.
+- [x] Update `Navbar.tsx` (`Now` link, `4 public builds` hint) & `CommandPalette.tsx` (`#now` + optional `liveUrl` support).
+- [x] Update `ProjectPreview.tsx` (clean **Orvio Player** Architecture & Milestone Tracker — no fake player UI), `ProjectsSection.tsx` (balanced `2×2` grid + Idea D date badges + optional `liveUrl`), `CaseStudyModal.tsx`, `TechSection.tsx`, `src/app/layout.tsx` keywords.
+- [x] Upgrade `doc/PRD.md`, `doc/DESIGN_SYSTEM.md`, `doc/ROADMAP.md`, `doc/PROJECT_STATUS.md` to v2.0.
+
+### Step 2 — Code Review *(Pending User Gate)*
+- [ ] Review `git diff` across all edited/created files (accessibility, reduced motion, zero fabricated facts, zero course mentions, zero stray files).
+- [ ] Report findings only — wait for user approval before fixing.
+
+### Step 3 — Fix Review Findings *(Pending User Gate)*
+- [ ] Apply only approved fixes from Code Review.
+
+### Step 4 — Manual Testing & Build Verification *(Pending User Gate)*
+- [ ] Run `typecheck`, `lint`, `build:pages`, and `build`.
+- [ ] Live visual QA at `1440px`, `768–1024px`, and `390px` (cycling subtitle, `#now` interactive tabs, `2×2` Projects grid, refreshed PulseBalance `.jpg` modal slides, Orvio Player milestones, `Kotlin` & `RAG / GenAI` cross-ref, `⌘K`).
+
+### Step 5 — Commit, Push & Verify Live *(Pending User Gate)*
+- [ ] Commit & push `AjayveerSingh901/portfolio` (`main`).
+- [ ] Verify GitHub Pages deployment succeeds live.
+
+### Step 6 — README Updates & LinkedIn Copy *(Pending User Gate)*
+- [ ] Update `portfolio/README.md` and `AjayveerSingh901/AjayveerSingh901/README.md`.
+- [ ] Deliver copy-paste-ready LinkedIn Headline & About draft.
 
 ---
 
-## Phase 2 — Navbar, Scroll-Progress Bar & Hero Section *(Complete)*
-**Goal:** Crisp above-the-fold first impression with zero WebGL lag, live animations, and zero overlap.
-- [x] Build fixed sticky navbar (`About`, `Experience`, `Tech`, `Projects`, `Achievements`, `Contact`), active section scroll-spy (`layoutId` underline), `GitHub ↗` pill, and accessible mobile/compact drawer.
-- [x] Build top `3px` sky-blue gradient scroll-progress bar (`scaleX` spring transform).
-- [x] Build 60fps Canvas 2D animated topographic wireframe waves + mouse-reactive constellation particles.
-- [x] Build 2-column Hero: status badge, animated gradient `h1`, headline/tagline, intro, shimmer CTAs, social icons (incl. X `@darkspecterK`), bouncing scroll-mouse cue, and right-column interactive **3D-tilt Glassmorphic Shipped Systems Hub**.
-- **Verify:** Passed live browser QA at `1440×900`, `768×1024`, and `390×844` (zero overlap, live animated canvas & bars confirmed, drawer open/close works, zero overflow, zero console errors).
-- **Commit:** `feat: add sticky navbar, scroll progress bar, and hero section`
-
----
-
-## Phase 3 — About, Engineering Pillars & Experience Timeline *(Complete)*
-**Goal:** Tight, authentic developer story and career proof with animated SVG diagrams.
-- [x] Build shared `SectionHeading` (animated gradient underline) and `SpotlightCard` (cursor-tracking radial glow).
-- [x] Build `#about` section: eyebrow + `Overview.` + underline, concise bio, 3 equal-height Engineering Pillar cards (`Full-Stack Web`, `Mobile Engineering`, `AI & Media Pipelines`) with looping animated SVG diagrams (`PillarDiagram`).
-- [x] Build `#experience` section: scroll-drawn glowing vertical timeline spine, pulsing briefcase node, desktop left date rail, and **Tech Titans Company** (`Jan 2025 – Jun 2025`, Noida, On-site) verified bullets.
-- **Verify:** Passed `typecheck`, `lint`, `build`, and live browser QA at `1440×900`, `768×1024`, and `390×844` (equal heights, 2+1 balanced tablet grid, live SVG animations confirmed, 0 overflow, 0 console errors).
-- **Commit:** `feat: add overview pillars and experience timeline`
-
----
-
-## Phase 4 — Technologies Icon Grid & Marquee *(Complete)*
-**Goal:** Scannable core stack matching Ajayveer's real skills with halo lighting & floor shadows.
-- [x] Build `#tech` categorized icon grid (`Languages`, `Web & Mobile`, `Data, AI & Cloud`) using 19 crisp inline brand SVG icons (`TechIcon`) + halo glow + elliptical floor shadows (`lg:grid-cols-8` keeps all 3 rows on 1 clean line each!).
-- [x] Add lightweight CSS-only infinite edge-faded marquee strip (pauses on hover, static wrap under `prefers-reduced-motion`).
-- **Verify:** Clean alignment at `390px`, `768px`, and `1440px`; marquee verified actively scrolling with zero horizontal overflow or console errors.
-- **Commit:** `feat: add categorized technologies grid and marquee`
-
----
-
-## Phase 5 — Projects Grid, Filter Tabs & Case-Study Modal *(Complete)*
-**Goal:** Flagship section showcasing all 3 real shipped apps with real PulseBalance slides.
-- [x] Build `#projects` header + animated `layoutId` filter tabs (`All`, `Mobile`, `AI`, `Full-Stack`).
-- [x] Build reusable `ProjectPreview` + equal-height cards with pinned `mt-auto` single-row actions (`Live Demo ↗`, `Source`, `Details`).
-- [x] Frame **PulseBalance** using real slide `01-hero.png` (zero cropping); build animated previews for **TeachScene AI** and **Marry Mint**.
-- [x] Build accessible `CaseStudyModal`: interactive 7-slide gallery for **PulseBalance (`01-hero.png`–`07-diagrams.png`)**, highlights, stack tags, live/repo/APK links, keyboard `Escape`/arrows + focus restore + scroll lock.
-- **Verify:** Passed `typecheck`, `lint`, `build`, filter tab tests, 7-slide gallery navigation, `Escape` close, and live QA at `1440×900`, `768×1024`, and `390×844` (0 console errors, 0 overflow).
-- **Commit:** `feat: add filterable projects grid and case-study modal`
-
----
-
-## Phase 6 — Achievements & Education Section *(Complete)*
-**Goal:** Verifiable engineering proof and academic background over an animated twinkling starfield backdrop.
-- [x] Build `StarfieldCanvas` (60fps twinkling ice/sky stars + delicate occasional shooting star, shared cleanly across `#achievements` → `#contact`).
-- [x] Build `#achievements` 2-column layout: 3 clickable shipped proof cards (PulseBalance `v1.0.0`, TeachScene AI, Marry Mint) + **MJPRU, Bareilly** `B.Sc. Computer Science` (`Jul 2021 – Jul 2024`, `Grade A`) spotlight card.
-- **Verify:** Zero duplicated Hero/About filler numbers; balanced aligned columns, live shooting-star animation confirmed, 0 overflow & 0 console errors at `1440px`, `768px`, and `390px`.
-- **Commit:** `feat: add verifiable achievements and education section`
-
----
-
-## Phase 7 — Contact Section, 3D Globe & Footer *(Complete)*
-**Goal:** Frictionless outreach, interactive Noida globe, and compact cohesive footer.
-- [x] Build `ContactGlobe` (~5KB `cobe` interactive draggable 3D dotted globe pinned to Noida, India, seamless `mix-blend-screen` navy blend, WebGL fallback).
-- [x] Build `#contact` 2-column split: direct info card (`ajayveersingh901@gmail.com`, one-click Copy Email + `aria-live`, Noida, social icons) + accessible contact form (validation, Web3Forms integration + honest pre-filled `mailto:` fallback when key is unset).
-- [x] Build compact 2-row `Footer` reusing `BrandMark`, anchor links, socials, `© 2026 Ajayveer Singh`, stack credit, and `Back to top ↑`.
-- **Verify:** Copy-email toggle, empty validation error, pre-filled `mailto:` fallback, auto-rotation + drag globe, centered unclipped sphere at `1440px` / `390px`, 0 overflow & 0 console errors.
-- **Commit:** `feat: add contact section, copy email, and footer`
-
----
-
-## Phase 8 — Polish, QA & GitHub Pages Launch *(Complete)*
-**Goal:** Production-ready ship with verified SEO, assets, and clean builds.
-- [x] Add custom OG image (`public/og-image.png`, `1200×630`), mascot favicon (`src/app/icon.svg`), `public/robots.txt`, and `public/sitemap.xml`.
-- [x] Wire `NEXT_PUBLIC_WEB3FORMS_KEY` secret hook in `.github/workflows/deploy.yml` and silence `turbopack.root` warning in `next.config.ts`.
-- [x] Run clean `npm run typecheck`, `npm run lint`, `npm run build:pages`, and `npm run build` (0 errors, 0 warnings; all 6 export artifacts verified in `out/`).
-- [x] Complete live visual QA sweep across `1440px`, `768px`, and `390px` (0 horizontal overflow, 0 console errors).
-- [x] Push final production commit to `AjayveerSingh901/portfolio` (`main`).
-- [ ] Optional: Enable **Settings → Pages → Source: GitHub Actions** on GitHub and add free `NEXT_PUBLIC_WEB3FORMS_KEY` secret whenever ready.
-
----
-
-## Post-Launch Enhancements (Optional Backlog)
-- Swap bespoke preview frames for **TeachScene AI** and **Marry Mint** with real screenshots once captured.
-- Add interactive lightbox zoom inside the Case-Study Modal.
-- Add Light/Dark theme toggle (if desired later).
-- Add lightweight privacy-friendly analytics (e.g., Vercel Analytics).
+## Future Backlog (Optional)
+- Capture real screenshots for **TeachScene AI** and **Marry Mint** to swap in over animated preview cards.
+- Add **PulseBalance** Google Play Store link once Step `8.6` `.aab` ships.
+- Add **Orvio Player** APK / demo link once playback milestones ship.
+- Add Light/Dark toggle or privacy-friendly analytics if desired later.

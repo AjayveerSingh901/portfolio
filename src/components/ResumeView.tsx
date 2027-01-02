@@ -24,7 +24,7 @@ import { EDUCATION } from "@/data/achievements";
 import { BrandMark } from "@/components/BrandMark";
 
 const SUMMARY =
-  "Full-Stack and Mobile Developer focused on shipping end-to-end web platforms, Android mobile applications, and AI-powered media workflows. Strong foundation in TypeScript, React, Next.js, React Native (Expo), Node.js, MongoDB, SQLite, and AWS S3—committed to clean UX, predictable state, and automated testing.";
+  "Full-Stack, Mobile & AI Engineer shipping end-to-end web platforms, Android & Kotlin Multiplatform apps, and AI-powered media workflows. Experienced with TypeScript, React, Next.js, React Native (Expo), Kotlin, Node.js, MongoDB, SQLite, AWS S3, and GenAI — focused on clean specs, predictable state, and automated testing.";
 
 export function ResumeView() {
   const [atsMode, setAtsMode] = useState(false);
@@ -76,7 +76,7 @@ export function ResumeView() {
 
   return (
     <div
-      className={`min-h-screen transition-colors duration-300 ${
+      className={`min-h-screen transition-colors duration-300 print:min-h-0 print:bg-white ${
         atsMode ? "bg-[#f1f5f9] text-[#0f172a]" : "bg-[#0b1220] text-[#e2e8f0]"
       }`}
     >
@@ -321,15 +321,17 @@ function StyledResumeSheet({
                   </ul>
 
                   <div className="mt-3 flex flex-wrap gap-3 font-mono text-xs">
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[#93c5fd] hover:underline"
-                    >
-                      <span>Live Demo</span>
-                      <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-                    </a>
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-[#93c5fd] hover:underline"
+                      >
+                        <span>Live Demo</span>
+                        <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                      </a>
+                    )}
                     <a
                       href={project.repoUrl}
                       target="_blank"
@@ -489,8 +491,8 @@ function StyledResumeSheet({
             <div className="mt-2.5 flex flex-wrap gap-1.5">
               {[
                 "Full-Stack Web",
-                "React Native",
-                "AI & Video Pipelines",
+                "React Native & Kotlin",
+                "AI & GenAI Pipelines",
                 "SQLite & MongoDB",
                 "AWS S3 & CI",
               ].map((item) => (
@@ -509,18 +511,18 @@ function StyledResumeSheet({
   );
 }
 
-/* Crisp single-column black-on-white ATS Resume view */
+/* Crisp single-column black-on-white ATS Resume view (tuned for exact 1-page A4 print) */
 function AtsResumeSheet() {
   return (
-    <article className="resume-print-sheet mx-auto max-w-[820px] rounded-xl border border-slate-300 bg-white p-7 text-[#0f172a] shadow-lg sm:p-10">
-      <header className="border-b-2 border-[#0b1220] pb-3">
-        <h1 className="text-2xl font-bold tracking-tight text-[#0b1220] sm:text-3xl">
+    <article className="resume-print-sheet mx-auto max-w-[820px] rounded-xl border border-slate-300 bg-white p-7 text-[#0f172a] shadow-lg sm:p-10 print:p-0">
+      <header className="border-b-2 border-[#0b1220] pb-3 print:pb-2">
+        <h1 className="text-2xl font-bold tracking-tight text-[#0b1220] sm:text-3xl print:text-[22px] print:leading-tight">
           {PROFILE.name}
         </h1>
-        <p className="mt-0.5 text-sm font-semibold text-[#1d4ed8]">
+        <p className="mt-0.5 text-sm font-semibold text-[#1d4ed8] print:text-[11.5px]">
           {PROFILE.shortHeadline}
         </p>
-        <p className="mt-2 flex flex-wrap gap-x-2 gap-y-0.5 text-xs text-slate-700">
+        <p className="mt-2 flex flex-wrap gap-x-2 gap-y-0.5 text-xs text-slate-700 print:mt-1 print:gap-x-1.5 print:text-[8.75px]">
           <span>{PROFILE.location}</span>
           <span>|</span>
           <a href={`mailto:${PROFILE.email}`} className="underline">
@@ -565,20 +567,20 @@ function AtsResumeSheet() {
         </p>
       </header>
 
-      <section className="mt-4">
-        <h2 className="border-b border-slate-300 pb-0.5 text-xs font-bold uppercase tracking-wider text-[#0b1220]">
+      <section className="mt-4 print:mt-2.5">
+        <h2 className="border-b border-slate-300 pb-0.5 text-xs font-bold uppercase tracking-wider text-[#0b1220] print:text-[10px]">
           Summary
         </h2>
-        <p className="mt-1.5 text-[12.5px] leading-relaxed text-slate-800">
+        <p className="mt-1.5 text-[12.5px] leading-relaxed text-slate-800 print:mt-1 print:text-[9.75px] print:leading-[1.35]">
           {SUMMARY}
         </p>
       </section>
 
-      <section className="mt-4">
-        <h2 className="border-b border-slate-300 pb-0.5 text-xs font-bold uppercase tracking-wider text-[#0b1220]">
+      <section className="mt-4 print:mt-2.5">
+        <h2 className="border-b border-slate-300 pb-0.5 text-xs font-bold uppercase tracking-wider text-[#0b1220] print:text-[10px]">
           Technical Skills
         </h2>
-        <div className="mt-1.5 space-y-1 text-[12.5px] text-slate-800">
+        <div className="mt-1.5 space-y-1 text-[12.5px] text-slate-800 print:mt-1 print:space-y-0.5 print:text-[9.75px] print:leading-[1.3]">
           {SKILL_GROUPS.map((group) => (
             <p key={group.id}>
               <strong className="text-[#0b1220]">{group.label}:</strong>{" "}
@@ -588,34 +590,38 @@ function AtsResumeSheet() {
         </div>
       </section>
 
-      <section className="mt-4">
-        <h2 className="border-b border-slate-300 pb-0.5 text-xs font-bold uppercase tracking-wider text-[#0b1220]">
+      <section className="mt-4 print:mt-2.5">
+        <h2 className="border-b border-slate-300 pb-0.5 text-xs font-bold uppercase tracking-wider text-[#0b1220] print:text-[10px]">
           Projects
         </h2>
-        <div className="mt-2 space-y-3">
+        <div className="mt-2 space-y-3 print:mt-1.5 print:space-y-2">
           {PROJECTS.map((project) => (
-            <div key={project.id}>
+            <div key={project.id} className="print:break-inside-avoid">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="text-[13px] font-bold text-[#0b1220]">
+                <h3 className="text-[13px] font-bold text-[#0b1220] print:text-[10.5px]">
                   {project.title} — {project.subtitle}
                 </h3>
-                <span className="text-[11.5px] text-slate-600">
+                <span className="text-[11.5px] text-slate-600 print:text-[9.25px]">
                   {project.timeline}
                 </span>
               </div>
-              <p className="text-[11.5px] italic text-slate-700">
+              <p className="text-[11.5px] italic text-slate-700 print:text-[9px] print:leading-tight">
                 {project.stack.join(", ")}
               </p>
-              <p className="text-[11.5px] text-[#1d4ed8]">
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline"
-                >
-                  Live
-                </a>
-                {" · "}
+              <p className="text-[11.5px] text-[#1d4ed8] print:text-[9px] print:leading-tight">
+                {project.liveUrl && (
+                  <>
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline"
+                    >
+                      Live
+                    </a>
+                    {" · "}
+                  </>
+                )}
                 <a
                   href={project.repoUrl}
                   target="_blank"
@@ -638,7 +644,7 @@ function AtsResumeSheet() {
                   </>
                 )}
               </p>
-              <ul className="mt-1 list-disc space-y-0.5 pl-5 text-[12px] leading-snug text-slate-800">
+              <ul className="mt-1 list-disc space-y-0.5 pl-5 text-[12px] leading-snug text-slate-800 print:mt-0.5 print:space-y-0 print:pl-4 print:text-[9.5px] print:leading-[1.3]">
                 {project.highlights.slice(0, 3).map((h, i) => (
                   <li key={i}>{h}</li>
                 ))}
@@ -648,23 +654,25 @@ function AtsResumeSheet() {
         </div>
       </section>
 
-      <section className="mt-4">
-        <h2 className="border-b border-slate-300 pb-0.5 text-xs font-bold uppercase tracking-wider text-[#0b1220]">
+      <section className="mt-4 print:mt-2.5">
+        <h2 className="border-b border-slate-300 pb-0.5 text-xs font-bold uppercase tracking-wider text-[#0b1220] print:text-[10px]">
           Experience
         </h2>
-        <div className="mt-2 space-y-2.5">
+        <div className="mt-2 space-y-2.5 print:mt-1.5 print:space-y-1.5">
           {EXPERIENCE.map((item) => (
-            <div key={item.id}>
+            <div key={item.id} className="print:break-inside-avoid">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="text-[13px] font-bold text-[#0b1220]">
+                <h3 className="text-[13px] font-bold text-[#0b1220] print:text-[10.5px]">
                   {item.role} — {item.company}
                 </h3>
-                <span className="text-[11.5px] text-slate-600">
+                <span className="text-[11.5px] text-slate-600 print:text-[9.25px]">
                   {item.dateRange} | {item.mode}
                 </span>
               </div>
-              <p className="text-[11.5px] text-slate-600">{item.location}</p>
-              <ul className="mt-1 list-disc space-y-0.5 pl-5 text-[12px] leading-snug text-slate-800">
+              <p className="text-[11.5px] text-slate-600 print:text-[9px]">
+                {item.location}
+              </p>
+              <ul className="mt-1 list-disc space-y-0.5 pl-5 text-[12px] leading-snug text-slate-800 print:mt-0.5 print:space-y-0 print:pl-4 print:text-[9.5px] print:leading-[1.28]">
                 {item.bullets.map((b, i) => (
                   <li key={i}>{b}</li>
                 ))}
@@ -674,16 +682,16 @@ function AtsResumeSheet() {
         </div>
       </section>
 
-      <section className="mt-4">
-        <h2 className="border-b border-slate-300 pb-0.5 text-xs font-bold uppercase tracking-wider text-[#0b1220]">
+      <section className="mt-4 print:mt-2.5 print:break-inside-avoid">
+        <h2 className="border-b border-slate-300 pb-0.5 text-xs font-bold uppercase tracking-wider text-[#0b1220] print:text-[10px]">
           Education
         </h2>
-        <div className="mt-1.5 flex flex-wrap items-baseline justify-between gap-2 text-[12.5px]">
+        <div className="mt-1.5 flex flex-wrap items-baseline justify-between gap-2 text-[12.5px] print:mt-1 print:text-[9.75px]">
           <p>
             <strong className="text-[#0b1220]">{EDUCATION.degree}</strong> —{" "}
             {EDUCATION.institution}
           </p>
-          <p className="text-[11.5px] text-slate-700">
+          <p className="text-[11.5px] text-slate-700 print:text-[9.25px]">
             {EDUCATION.dateRange} |{" "}
             <strong className="text-[#0b1220]">{EDUCATION.grade}</strong>
           </p>

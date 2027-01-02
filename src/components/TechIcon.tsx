@@ -1,3 +1,6 @@
+"use client";
+
+import { useId } from "react";
 import { Code2, Database, Globe, Layers, Server, Sparkles, Terminal } from "lucide-react";
 
 interface TechIconMeta {
@@ -8,6 +11,7 @@ interface TechIconMeta {
 export const TECH_META: Record<string, TechIconMeta> = {
   typescript: { color: "#3178C6", glow: "rgba(49, 120, 198, 0.36)" },
   javascript: { color: "#F7DF1E", glow: "rgba(247, 223, 30, 0.28)" },
+  kotlin: { color: "#7F52FF", glow: "rgba(96, 165, 250, 0.40)" },
   python: { color: "#3776AB", glow: "rgba(55, 118, 171, 0.36)" },
   java: { color: "#F89820", glow: "rgba(248, 152, 32, 0.30)" },
   sql: { color: "#60A5FA", glow: "rgba(96, 165, 250, 0.34)" },
@@ -23,6 +27,7 @@ export const TECH_META: Record<string, TechIconMeta> = {
   sqlite: { color: "#60A5FA", glow: "rgba(96, 165, 250, 0.34)" },
   api: { color: "#93C5FD", glow: "rgba(147, 197, 253, 0.30)" },
   gemini: { color: "#7DD3FC", glow: "rgba(96, 165, 250, 0.42)" },
+  rag: { color: "#60A5FA", glow: "rgba(96, 165, 250, 0.42)" },
   docker: { color: "#2496ED", glow: "rgba(36, 150, 237, 0.34)" },
   aws: { color: "#FF9900", glow: "rgba(255, 153, 0, 0.30)" },
   vercel: { color: "#F8FAFC", glow: "rgba(226, 232, 240, 0.26)" },
@@ -34,6 +39,7 @@ interface TechIconProps {
 }
 
 export function TechIcon({ techKey }: TechIconProps) {
+  const gradId = useId();
   const color = TECH_META[techKey]?.color ?? "#60A5FA";
 
   switch (techKey) {
@@ -69,6 +75,28 @@ export function TechIcon({ techKey }: TechIconProps) {
           >
             JS
           </text>
+        </svg>
+      );
+    case "kotlin":
+      return (
+        <svg viewBox="0 0 24 24" className="h-5.5 w-5.5" aria-hidden="true">
+          <defs>
+            <linearGradient id={gradId} x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0%" stopColor="#3B82F6" />
+              <stop offset="55%" stopColor="#60A5FA" />
+              <stop offset="100%" stopColor="#BAE6FD" />
+            </linearGradient>
+          </defs>
+          <polygon points="3,3 21,3 12,12 21,21 3,21" fill={`url(#${gradId})`} />
+        </svg>
+      );
+    case "rag":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6" aria-hidden="true">
+          <rect x="3" y="4" width="7" height="7" rx="1.5" stroke="#93C5FD" strokeWidth="1.6" />
+          <rect x="3" y="13" width="7" height="7" rx="1.5" stroke="#60A5FA" strokeWidth="1.6" />
+          <path d="M10 7.5h3.5a1.5 1.5 0 0 1 1.5 1.5v1M10 16.5h3.5a1.5 1.5 0 0 0 1.5-1.5v-1" stroke="#60A5FA" strokeWidth="1.5" strokeLinecap="round" />
+          <circle cx="18" cy="12" r="3" stroke="#E2E8F0" strokeWidth="1.6" fill="rgba(96,165,250,0.22)" />
         </svg>
       );
     case "python":

@@ -10,9 +10,9 @@ export const ACHIEVEMENTS: AchievementItem[] = [
   {
     id: "pulsebalance-shipped",
     title: "PulseBalance v1.0.0 Shipped",
-    badge: "43/43 Tests",
+    badge: "53/53 Tests",
     description:
-      "Released a free, ad-free, zero-login Android workout tracker with 168 custom offline exercise diagrams, SQLite WAL v5, and AlarmManager timers.",
+      "Released a free, ad-free, zero-login Android workout tracker with 488 offline diagrams, 244 exercises, 36 routines, DB v7, and AlarmManager timers.",
     href: "https://github.com/AjayveerSingh901/pulsebalance/releases/tag/v1.0.0",
   },
   {

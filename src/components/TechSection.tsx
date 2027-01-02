@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Code2, X } from "lucide-react";
-import { SKILL_GROUPS, TECH_MARQUEE } from "@/data/skills";
+import { CAPABILITIES_MARQUEE, SKILL_GROUPS, TECH_MARQUEE } from "@/data/skills";
 import { PROJECTS, type ProjectItem } from "@/data/projects";
 import { SectionHeading } from "@/components/SectionHeading";
 import { SpotlightCard } from "@/components/SpotlightCard";
@@ -12,6 +12,7 @@ import { TECH_META, TechIcon } from "@/components/TechIcon";
 // Maps skill keys to real stack substrings used in src/data/projects.ts
 const SKILL_MATCH_TERMS: Record<string, string[]> = {
   typescript: ["typescript"],
+  kotlin: ["kotlin", "kmp"],
   react: ["react 19", "react.js", "react-native"],
   nextjs: ["next.js"],
   expo: ["expo", "react native"],
@@ -65,7 +66,7 @@ export function TechSection() {
         <SectionHeading
           eyebrow="CORE STACK"
           title="Technologies"
-          subtitle="Click any technology icon to see which shipped projects use it."
+          subtitle="Click any technology icon to see which public projects use it."
         />
 
         {/* Master glassmorphic container with 3 categorized rows of floating halo-lit icon discs */}
@@ -96,7 +97,13 @@ export function TechSection() {
                       </h3>
                     </div>
 
-                    <ul className="grid grid-cols-3 gap-x-3 gap-y-6 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 lg:gap-x-3 lg:gap-y-6">
+                    <ul
+                      className={`grid grid-cols-3 gap-x-3 gap-y-6 sm:grid-cols-4 md:grid-cols-6 lg:gap-x-2.5 lg:gap-y-6 ${
+                        group.items.length >= 9
+                          ? "lg:grid-cols-5 xl:grid-cols-9"
+                          : "lg:grid-cols-8"
+                      }`}
+                    >
                       {group.items.map((skill, idx) => {
                         const glow =
                           TECH_META[skill.key]?.glow ??
@@ -196,7 +203,7 @@ export function TechSection() {
                         <span className="font-semibold text-[#f8fafc]">
                           {matchedProjects.length}
                         </span>{" "}
-                        shipped{" "}
+                        public{" "}
                         {matchedProjects.length === 1 ? "project" : "projects"}{" "}
                         for{" "}
                         <span className="font-semibold text-[#60a5fa]">
@@ -223,20 +230,26 @@ export function TechSection() {
                             <span className="font-display font-semibold text-[#f8fafc]">
                               {project.title}
                             </span>
-                            <a
-                              href={project.liveUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-0.5 rounded-full bg-[#60a5fa] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#0b1220] transition hover:bg-[#93c5fd]"
-                            >
-                              <span>Live</span>
-                              <ArrowUpRight className="h-2.5 w-2.5" aria-hidden="true" />
-                            </a>
+                            {project.liveUrl && (
+                              <a
+                                href={project.liveUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-0.5 rounded-full bg-[#60a5fa] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#0b1220] transition hover:bg-[#93c5fd]"
+                              >
+                                <span>Live</span>
+                                <ArrowUpRight className="h-2.5 w-2.5" aria-hidden="true" />
+                              </a>
+                            )}
                             <a
                               href={project.repoUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-0.5 rounded-full border border-white/15 px-2 py-0.5 font-mono text-[10px] text-[#cbd5e1] transition hover:border-[#60a5fa]/50"
+                              className={`inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 font-mono text-[10px] transition ${
+                                project.liveUrl
+                                  ? "border border-white/15 text-[#cbd5e1] hover:border-[#60a5fa]/50"
+                                  : "bg-[#60a5fa] font-semibold text-[#0b1220] hover:bg-[#93c5fd]"
+                              }`}
                             >
                               <Code2 className="h-2.5 w-2.5" aria-hidden="true" />
                               <span>Repo</span>
@@ -246,9 +259,9 @@ export function TechSection() {
                       </div>
                     ) : (
                       <p className="mt-2.5 text-xs text-[#94a3b8]">
-                        Core foundational / backend tool used across coursework,
-                        DSA problem solving, or freelance builds outside the 3
-                        featured repos.
+                        {selectedSkill.key === "rag"
+                          ? "Active GenAI focus area covering chunking, embeddings, Qdrant, hybrid search (BM25 + RRF), structured outputs, and tool calling / MCP — extending beyond Gemini-powered workflows in TeachScene AI."
+                          : "Core foundational / backend tool used across coursework, DSA problem solving, or freelance builds outside the 4 featured repos."}
                       </p>
                     )}
                   </div>
@@ -258,31 +271,62 @@ export function TechSection() {
           </SpotlightCard>
         </motion.div>
 
-        {/* Edge-faded continuous CSS marquee ticker */}
-        <div className="marquee-mask mt-7 overflow-hidden rounded-full border border-white/8 bg-[#0f172a]/55 py-3 backdrop-blur-sm">
-          <div className="marquee-track items-center">
-            {[0, 1].map((dup) => (
-              <div
-                key={dup}
-                aria-hidden={dup === 1}
-                className="flex shrink-0 items-center gap-6 pr-6"
-              >
-                {TECH_MARQUEE.map((phrase) => (
-                  <span
-                    key={`${dup}-${phrase}`}
-                    className="inline-flex shrink-0 items-center gap-6 whitespace-nowrap font-mono text-xs tracking-wide text-[#94a3b8]"
-                  >
-                    <span className="transition-colors hover:text-[#93c5fd]">
-                      {phrase}
-                    </span>
+        {/* Dual-row edge-faded continuous CSS marquee (opposite scroll directions) */}
+        <div className="mt-7 space-y-2.5">
+          <div className="marquee-mask overflow-hidden rounded-full border border-white/8 bg-[#0f172a]/55 py-2.5 backdrop-blur-sm">
+            <div className="marquee-track items-center">
+              {[0, 1].map((dup) => (
+                <div
+                  key={dup}
+                  aria-hidden={dup === 1}
+                  className="flex shrink-0 items-center gap-6 pr-6"
+                >
+                  {TECH_MARQUEE.map((phrase) => (
                     <span
-                      aria-hidden="true"
-                      className="h-1 w-1 rounded-full bg-[#60a5fa]/70"
-                    />
-                  </span>
-                ))}
-              </div>
-            ))}
+                      key={`${dup}-${phrase}`}
+                      className="inline-flex shrink-0 items-center gap-6 whitespace-nowrap font-mono text-xs tracking-wide text-[#94a3b8]"
+                    >
+                      <span className="transition-colors hover:text-[#93c5fd]">
+                        {phrase}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="h-1 w-1 rounded-full bg-[#60a5fa]/70"
+                      />
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="marquee-mask overflow-hidden rounded-full border border-[#60a5fa]/12 bg-[#09101d]/65 py-2.5 backdrop-blur-sm">
+            <div className="marquee-track-reverse items-center">
+              {[0, 1].map((dup) => (
+                <div
+                  key={dup}
+                  aria-hidden={dup === 1}
+                  className="flex shrink-0 items-center gap-6 pr-6"
+                >
+                  {CAPABILITIES_MARQUEE.map((phrase) => (
+                    <span
+                      key={`${dup}-${phrase}`}
+                      className="inline-flex shrink-0 items-center gap-6 whitespace-nowrap font-mono text-[11.5px] tracking-wide text-[#93c5fd]/85"
+                    >
+                      <span className="transition-colors hover:text-[#f8fafc]">
+                        {phrase}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="text-[9px] text-[#60a5fa]/80"
+                      >
+                        ✦
+                      </span>
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { AboutSection } from "@/components/AboutSection";
+import { NowSection } from "@/components/NowSection";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { TechSection } from "@/components/TechSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
@@ -16,6 +17,7 @@ export default function HomePage() {
       <main id="main-content" className="relative">
         <Hero />
         <AboutSection />
+        <NowSection />
         <ExperienceSection />
         <TechSection />
         <ProjectsSection />

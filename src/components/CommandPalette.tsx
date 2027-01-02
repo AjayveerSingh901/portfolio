@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  Activity,
   ArrowUpRight,
   Award,
   Briefcase,
@@ -78,6 +79,15 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         run: () => goSection("#about"),
       },
       {
+        id: "nav-now",
+        group: "Navigate",
+        label: "How I Work & Now",
+        hint: "#now",
+        icon: Activity,
+        keywords: "now working style process workflow orvio rag active",
+        run: () => goSection("#now"),
+      },
+      {
         id: "nav-experience",
         group: "Navigate",
         label: "Experience Timeline",
@@ -125,11 +135,13 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
       ...PROJECTS.map((project) => ({
         id: `proj-${project.id}`,
         group: "Projects" as const,
-        label: `${project.title} — Live Demo`,
+        label: project.liveUrl
+          ? `${project.title} — Live Demo`
+          : `${project.title} — GitHub Source`,
         hint: project.categories.join(" · "),
         icon: ArrowUpRight,
         keywords: `${project.title} ${project.subtitle} ${project.stack.join(" ")}`,
-        run: () => openExternal(project.liveUrl),
+        run: () => openExternal(project.liveUrl ?? project.repoUrl),
       })),
       {
         id: "act-resume",

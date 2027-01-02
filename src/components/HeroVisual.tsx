@@ -2,23 +2,33 @@
 
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Film, Smartphone, Sparkles, Terminal } from "lucide-react";
+import {
+  ArrowUpRight,
+  Film,
+  Music2,
+  Smartphone,
+  Sparkles,
+  Terminal,
+} from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import { PROJECTS } from "@/data/projects";
+
+const projectTitle = (id: string, fallback: string) =>
+  PROJECTS.find((p) => p.id === id)?.title ?? fallback;
 
 const STATUS_ITEMS = [
   {
     id: "pulsebalance",
-    title: PROJECTS[0].title,
+    title: projectTitle("pulsebalance", "PulseBalance"),
     badge: "v1.0.0",
-    meta: "Android · SQLite WAL · 43/43 tests",
+    meta: "Android · 488 diagrams · 53/53 tests",
     icon: Smartphone,
     accent: "text-[#60a5fa]",
     href: "#projects",
   },
   {
     id: "teachscene-ai",
-    title: PROJECTS[1].title,
+    title: projectTitle("teachscene-ai", "TeachScene AI"),
     badge: "Live",
     meta: "Gemini · Remotion · 1080×1920 MP4",
     icon: Film,
@@ -27,11 +37,20 @@ const STATUS_ITEMS = [
   },
   {
     id: "marry-mint",
-    title: PROJECTS[2].title,
+    title: projectTitle("marry-mint", "Marry Mint"),
     badge: "Live",
     meta: "Next.js 16 · MongoDB · AWS S3",
     icon: Sparkles,
     accent: "text-[#bae6fd]",
+    href: "#projects",
+  },
+  {
+    id: "orvio-player",
+    title: projectTitle("orvio-player", "Orvio Player"),
+    badge: "Step 2.3",
+    meta: "Kotlin KMP · Room v1 · MediaStore",
+    icon: Music2,
+    accent: "text-[#7dd3fc]",
     href: "#projects",
   },
 ] as const;
@@ -65,6 +84,15 @@ export function HeroVisual() {
         aria-hidden="true"
         className="pointer-events-none absolute -inset-6 -z-10 rounded-[36px] bg-[radial-gradient(circle_at_50%_45%,rgba(96,165,250,0.24),rgba(37,99,235,0.08)_45%,transparent_72%)] blur-2xl"
       />
+
+      {/* Dashed concentric orbital halo ring with glowing sky-blue dot (pure CSS, desktop+) */}
+      <div
+        aria-hidden="true"
+        className="animate-orbit-spin pointer-events-none absolute top-1/2 left-1/2 -z-10 hidden h-[440px] w-[440px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-[#60a5fa]/22 lg:block"
+      >
+        <span className="absolute -top-[4px] left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-[#60a5fa] shadow-[0_0_14px_3px_rgba(96,165,250,0.9)]" />
+        <span className="absolute bottom-[14%] left-[12%] h-1.5 w-1.5 rounded-full bg-[#bae6fd]/80 shadow-[0_0_8px_rgba(186,230,253,0.8)]" />
+      </div>
 
       {/* Gently levitating 3D perspective container */}
       <motion.div
@@ -103,12 +131,12 @@ export function HeroVisual() {
             </div>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#34d399]/30 bg-[#34d399]/10 px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-[#6ee7b7]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#34d399]" />
-              Live
+              Active
             </span>
           </div>
 
-          {/* Real shipped systems list */}
-          <div className="mt-4 space-y-3">
+          {/* 4 public systems list */}
+          <div className="mt-4 space-y-2.5">
             {STATUS_ITEMS.map((item, idx) => {
               const Icon = item.icon;
               return (
@@ -117,13 +145,13 @@ export function HeroVisual() {
                   href={item.href}
                   initial={{ opacity: 0, x: 14 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.25 + idx * 0.1, duration: 0.45 }}
-                  className="group flex items-center gap-3.5 rounded-xl border border-white/8 bg-[#09101d]/85 p-3.5 transition-all duration-200 hover:border-[#60a5fa]/45 hover:bg-[#111c33]"
+                  transition={{ delay: 0.25 + idx * 0.08, duration: 0.42 }}
+                  className="group flex items-center gap-3.5 rounded-xl border border-white/8 bg-[#09101d]/85 p-3 transition-all duration-200 hover:border-[#60a5fa]/45 hover:bg-[#111c33]"
                 >
                   <span
-                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#60a5fa]/20 bg-[#111c33] ${item.accent} shadow-[0_0_18px_-6px_rgba(96,165,250,0.55)] transition group-hover:scale-105`}
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#60a5fa]/20 bg-[#111c33] ${item.accent} shadow-[0_0_18px_-6px_rgba(96,165,250,0.55)] transition group-hover:scale-105`}
                   >
-                    <Icon className="h-4.5 w-4.5" aria-hidden="true" />
+                    <Icon className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
@@ -167,7 +195,7 @@ export function HeroVisual() {
                 ))}
               </div>
               <span className="font-mono text-[11px] font-medium text-[#60a5fa]">
-                3/3 Public
+                4/4 Public
               </span>
             </div>
           </div>
@@ -180,7 +208,7 @@ export function HeroVisual() {
           className="pointer-events-none absolute -top-4 -right-3 hidden rounded-full border border-[#60a5fa]/35 bg-[#0b1220]/95 px-3 py-1 font-mono text-[11px] text-[#93c5fd] shadow-[0_12px_28px_-10px_rgba(96,165,250,0.6)] backdrop-blur-md xl:inline-flex xl:items-center xl:gap-1.5"
         >
           <span className="h-1.5 w-1.5 rounded-full bg-[#34d399]" />
-          43/43 Unit Tests
+          53/53 Unit Tests
         </motion.div>
 
         <motion.div
